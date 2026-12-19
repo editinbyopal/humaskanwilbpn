@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kalender Humas Kanwil ATR/BPN Jawa Tengah (Des 2026 – Jun 2027)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff' stroke='%231d4ed8' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-weight='900' font-size='22' fill='%231d4ed8'%3EBPN%3C/text%3E%3C/svg%3E" />
+  <title>Kalender Humas Kanwil ATR/BPN Jawa Tengah</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -53,61 +54,75 @@
       flex-direction: column;
     }
 
+    /* HEADER / NAVBAR BIRU */
     header {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
       padding: 0 24px 0 88px;
       position: sticky;
       top: 0;
       z-index: 90;
+      box-shadow: 0 4px 16px rgba(29, 78, 216, 0.22);
     }
 
     .nav-container {
-      max-width: 1320px;
+      max-width: 1400px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 12px;
-      padding: 14px 0;
+      padding: 12px 0;
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
     .brand-icon {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
+      background: #ffffff;
+      color: #1d4ed8;
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12px;
       letter-spacing: 0.4px;
-      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+      flex-shrink: 0;
     }
-    .brand h1 { font-size: 16px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
-    .brand small { display: block; font-size: 12px; color: var(--text-muted); font-weight: 500; }
+    .brand h1 { font-size: 15.5px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em; line-height: 1.2; }
+    .brand small { display: block; font-size: 11.5px; color: rgba(255, 255, 255, 0.85); font-weight: 500; margin-top: 1px; }
 
     .sync-status {
       font-size: 12px;
       font-weight: 600;
-      color: var(--text-secondary);
+      color: #ffffff;
       display: flex;
       align-items: center;
       gap: 7px;
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       padding: 6px 12px;
       border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
-    .dot.loading { background: #f59e0b; animation: pulse 1s infinite; }
-    .dot.error { background: #ef4444; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.8);
+      animation: liveGlow 1.6s ease-in-out infinite;
+    }
+    .dot.loading { background: #fbbf24; box-shadow: 0 0 8px rgba(251, 191, 36, 0.8); animation: liveGlow 0.9s ease-in-out infinite; }
+    .dot.error { background: #f87171; box-shadow: none; animation: none; }
+    @keyframes liveGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.82); }
+    }
 
+    /* FLOATING DOCK KIRI */
     .floating-left-dock {
       position: fixed;
       left: 14px;
@@ -164,51 +179,81 @@
     }
     .dock-btn:hover::after { opacity: 1; transform: translateX(0); }
 
+    /* LAYOUT UTAMA: KONTEN KIRI + SIDEBAR STATS KANAN */
     main {
-      max-width: 1320px;
+      max-width: 1400px;
       width: 100%;
-      margin: 24px auto;
-      padding: 0 20px 0 88px;
+      margin: 18px auto 24px;
+      padding: 0 24px 0 88px;
       flex: 1;
     }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    .stats-row {
+    .workspace-layout {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
+      grid-template-columns: minmax(0, 1fr) 230px;
+      gap: 18px;
+      align-items: start;
     }
-    .stat-box {
+
+    .workspace-content {
+      min-width: 0;
+    }
+
+    /* SIDEBAR STATS DI KANAN */
+    .stats-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: sticky;
+      top: 82px;
+    }
+
+    .stat-card {
       background: var(--surface);
-      padding: 18px 20px;
+      padding: 16px 18px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
-    .stat-box h3 { font-size: 12px; color: var(--text-muted); font-weight: 600; }
-    .stat-box p { font-size: 26px; font-weight: 800; color: var(--text); margin-top: 4px; letter-spacing: -0.02em; }
+    .stat-card h3 {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .stat-card p {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
     .stat-icon {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       display: grid;
       place-items: center;
-      font-size: 18px;
+      font-size: 17px;
       background: var(--primary-light);
       color: var(--primary);
+      flex-shrink: 0;
     }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
       background: var(--surface);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 22px;
+      padding: 18px 20px;
       margin-bottom: 20px;
       border: 1px solid var(--border);
     }
@@ -218,18 +263,18 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
     .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     button.btn {
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s;
@@ -250,7 +295,7 @@
     button.btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
 
     input, select, textarea {
-      padding: 8px 12px;
+      padding: 7px 11px;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       font-size: 13px;
@@ -264,10 +309,10 @@
       box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
     }
 
-    .cal-header-month { font-size: 19px; font-weight: 800; color: var(--text); min-width: 180px; text-align: center; }
-    .cal-legend { display: flex; gap: 14px; font-size: 12px; font-weight: 500; color: var(--text-secondary); flex-wrap: wrap; }
-    .legend-item { display: flex; align-items: center; gap: 6px; }
-    .swatch { width: 10px; height: 10px; border-radius: 50%; }
+    .cal-header-month { font-size: 18px; font-weight: 800; color: var(--text); min-width: 170px; text-align: center; }
+    .cal-legend { display: flex; gap: 12px; font-size: 11.5px; font-weight: 500; color: var(--text-secondary); flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .swatch { width: 9px; height: 9px; border-radius: 50%; }
 
     .cal-grid {
       display: grid;
@@ -281,8 +326,8 @@
       background: #f1f5f9;
       color: var(--text-secondary);
       text-align: center;
-      padding: 12px 4px;
-      font-size: 12px;
+      padding: 10px 4px;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -290,28 +335,28 @@
       border-bottom: 1px solid var(--border);
     }
     .cal-cell {
-      min-height: 118px;
+      min-height: 108px;
       background: #fff;
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      padding: 8px;
+      padding: 6px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
       transition: background 0.15s;
     }
     .cal-cell:hover { background: #f8fafc; }
     .cal-cell.outside { opacity: 0.42; background: #f8fafc; }
     .cal-cell.today { background: var(--primary-light); box-shadow: inset 0 0 0 2px var(--primary); }
-    .cal-date-num { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+    .cal-date-num { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 1px; }
     .cal-cell.sunday .cal-date-num { color: var(--danger); }
 
     .badge-item {
-      font-size: 11px;
-      padding: 4px 7px;
+      font-size: 10.5px;
+      padding: 3.5px 6px;
       border-radius: 6px;
       cursor: pointer;
-      line-height: 1.3;
+      line-height: 1.25;
       font-weight: 600;
       word-break: break-word;
       border-left: 3px solid transparent;
@@ -329,7 +374,7 @@
       background: #f8fafc;
       color: var(--text-secondary);
       text-align: left;
-      padding: 13px 12px;
+      padding: 12px;
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
@@ -338,7 +383,7 @@
       border-bottom: 1px solid var(--border);
     }
     td {
-      padding: 14px 12px;
+      padding: 13px 12px;
       border-bottom: 1px solid #f1f5f9;
       vertical-align: middle;
       line-height: 1.45;
@@ -356,7 +401,7 @@
       border: 1px solid var(--border);
       background: #fff;
       cursor: pointer;
-      min-width: 128px;
+      min-width: 126px;
     }
     .status-select.is-done { background: var(--success-bg); color: var(--success); border-color: #a7f3d0; }
     .status-select.is-progress { background: var(--primary-light); color: var(--primary); border-color: var(--primary-border); }
@@ -423,16 +468,76 @@
       box-shadow: 0 8px 20px rgba(0,0,0,0.2);
     }
 
-    footer { text-align: center; padding: 20px 20px 20px 88px; font-size: 12px; color: var(--text-muted); }
+    footer { text-align: center; padding: 16px 20px 20px 88px; font-size: 12px; color: var(--text-muted); }
 
+    /* RESPONSIF TABLET */
+    @media (max-width: 1024px) {
+      .workspace-layout {
+        grid-template-columns: 1fr;
+      }
+      .stats-sidebar {
+        order: -1;
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .stat-card {
+        padding: 12px 14px;
+      }
+      .stat-card p { font-size: 20px; }
+    }
+
+    /* RESPONSIF HP (RAPI, MINIMALIS & STATS 1 BARIS) */
     @media (max-width: 768px) {
-      header { padding: 0 16px; }
-      main { padding: 0 12px 90px; }
-      footer { padding: 16px 16px 90px; }
-      .floating-left-dock { top: auto; bottom: 14px; left: 50%; transform: translateX(-50%); flex-direction: row; padding: 8px 12px; }
+      header { padding: 0 12px; }
+      .nav-container { padding: 9px 0; gap: 8px; }
+      .brand-icon { width: 30px; height: 30px; font-size: 10px; border-radius: 8px; }
+      .brand h1 { font-size: 13.5px; }
+      .brand small { display: none; }
+      .sync-status { padding: 4px 8px; font-size: 9.5px; gap: 5px; }
+      .sync-text-desktop { display: inline; }
+
+      main { margin: 10px auto; padding: 0 10px 86px; }
+      .workspace-layout { gap: 10px; }
+
+      .stats-sidebar {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .stat-card {
+        padding: 8px 4px;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 2px;
+        border-radius: 10px;
+      }
+      .stat-card h3 { font-size: 9px; white-space: nowrap; }
+      .stat-card p { font-size: 14px; margin-top: 2px; }
+      .stat-icon { display: none; }
+
+      .card { padding: 12px; border-radius: 12px; }
+      .toolbar { gap: 8px; margin-bottom: 10px; }
+      .cal-header-month { font-size: 15px; min-width: 120px; }
+      .cal-legend { font-size: 10px; gap: 8px; }
+      .cal-cell { min-height: 68px; padding: 3px; }
+      .cal-date-num { font-size: 10.5px; }
+      .badge-item { font-size: 8.5px; padding: 2px 3px; }
+
+      footer { padding: 12px 12px 86px; font-size: 11px; }
+
+      .floating-left-dock {
+        top: auto;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        flex-direction: row;
+        padding: 6px 10px;
+        border-radius: 16px;
+      }
+      .dock-btn { width: 42px; height: 42px; font-size: 18px; }
       .dock-btn::after { display: none; }
-      .cal-cell { min-height: 78px; padding: 4px; }
-      .badge-item { font-size: 9px; padding: 2px 4px; }
       .form-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -450,142 +555,153 @@
     <div class="brand">
       <div class="brand-icon">BPN</div>
       <div>
-        <h1>Kalender Humas Kanwil ATR/BPN Jateng</h1>
+        <h1>Humas ATR/BPN Jateng</h1>
         <small>Workspace Konten & Publikasi • Des 2026 – Jun 2027</small>
       </div>
     </div>
     <div class="sync-status" id="syncStatus">
       <span class="dot loading" id="syncDot"></span>
-      <span id="syncText">Menghubungkan...</span>
+      <span id="syncText" class="sync-text-desktop">Menghubungkan...</span>
     </div>
   </div>
 </header>
 
 <main>
-  <div class="stats-row">
-    <div class="stat-box">
-      <div><h3>Total Agenda Konten</h3><p id="statTotal">0</p></div>
-      <div class="stat-icon">📋</div>
-    </div>
-    <div class="stat-box">
-      <div><h3>Feed / Reels & Shorts</h3><p id="statFormat">0 / 0</p></div>
-      <div class="stat-icon" style="background:#e0f2fe;color:#0284c7;">🎬</div>
-    </div>
-    <div class="stat-box">
-      <div><h3>Selesai / Tayang</h3><p id="statDone">0</p></div>
-      <div class="stat-icon" style="background:#ecfdf5;color:#059669;">✓</div>
-    </div>
-    <div class="stat-box">
-      <div><h3>Ucapan Hari Besar</h3><p id="statHoliday">0</p></div>
-      <div class="stat-icon" style="background:#fffbeb;color:#d97706;">★</div>
-    </div>
-  </div>
+  <div class="workspace-layout">
+    <!-- KOLOM KIRI: KONTEN UTAMA (TAB) -->
+    <div class="workspace-content">
+      <!-- TAB 1: KALENDER HUMAS -->
+      <section id="tab-kalender" class="tab-panel active">
+        <div class="card">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <button class="btn" onclick="changeMonth(-1)">← Prev</button>
+              <div class="cal-header-month" id="calMonthLabel">Desember 2026</div>
+              <button class="btn" onclick="changeMonth(1)">Next →</button>
+            </div>
+            <div class="cal-legend">
+              <span class="legend-item"><span class="swatch" style="background:#1d4ed8;"></span> Feed (Selasa)</span>
+              <span class="legend-item"><span class="swatch" style="background:#0284c7;"></span> Reels/Shorts (Sabtu)</span>
+              <span class="legend-item"><span class="swatch" style="background:#d97706;"></span> Ucapan Hari Besar</span>
+            </div>
+            <div class="toolbar-group">
+              <button class="btn" onclick="loadAllData()">↻ Muat Ulang</button>
+              <button class="btn btn-primary" onclick="openContentModal()">+ Tambah Agenda</button>
+            </div>
+          </div>
+          <div class="cal-grid" id="calendarGrid"></div>
+        </div>
+      </section>
 
-  <!-- TAB 1: KALENDER HUMAS -->
-  <section id="tab-kalender" class="tab-panel active">
-    <div class="card">
-      <div class="toolbar">
-        <div class="toolbar-group">
-          <button class="btn" onclick="changeMonth(-1)">← Prev</button>
-          <div class="cal-header-month" id="calMonthLabel">Desember 2026</div>
-          <button class="btn" onclick="changeMonth(1)">Next →</button>
+      <!-- TAB 2: CONTENT PLAN -->
+      <section id="tab-content" class="tab-panel">
+        <div class="card">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <input type="text" id="searchContent" placeholder="Cari ID, judul, pilar..." oninput="renderContentTable()" style="min-width:200px;" />
+              <select id="filterMonth" onchange="renderContentTable()">
+                <option value="">Semua Bulan</option>
+                <option value="2026-12">Desember 2026</option>
+                <option value="2027-01">Januari 2027</option>
+                <option value="2027-02">Februari 2027</option>
+                <option value="2027-03">Maret 2027</option>
+                <option value="2027-04">April 2027</option>
+                <option value="2027-05">Mei 2027</option>
+                <option value="2027-06">Juni 2027</option>
+              </select>
+              <select id="filterFormat" onchange="renderContentTable()">
+                <option value="">Semua Format</option>
+                <option value="Feed">Feed</option>
+                <option value="Reels">Reels/Shorts</option>
+              </select>
+            </div>
+            <div class="toolbar-group">
+              <button class="btn" onclick="loadAllData()">↻ Sync Sheets</button>
+              <button class="btn btn-primary" onclick="openContentModal()">+ Tambah Konten</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Tanggal</th>
+                  <th>Format</th>
+                  <th>Pilar</th>
+                  <th>Judul / Tema Konten</th>
+                  <th>Status Produksi</th>
+                  <th>Status Publikasi</th>
+                  <th>Materi</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="contentTableBody">
+                <tr><td colspan="9" style="text-align:center;color:#64748b;">Memuat data dari Google Sheets...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <div class="cal-legend">
-          <span class="legend-item"><span class="swatch" style="background:#1d4ed8;"></span> Feed (Selasa)</span>
-          <span class="legend-item"><span class="swatch" style="background:#0284c7;"></span> Reels/Shorts (Sabtu)</span>
-          <span class="legend-item"><span class="swatch" style="background:#d97706;"></span> Ucapan Hari Besar</span>
-        </div>
-        <div class="toolbar-group">
-          <button class="btn" onclick="loadAllData()">↻ Muat Ulang</button>
-          <button class="btn btn-primary" onclick="openContentModal()">+ Tambah Agenda</button>
-        </div>
-      </div>
-      <div class="cal-grid" id="calendarGrid"></div>
-    </div>
-  </section>
+      </section>
 
-  <!-- TAB 2: CONTENT PLAN -->
-  <section id="tab-content" class="tab-panel">
-    <div class="card">
-      <div class="toolbar">
-        <div class="toolbar-group">
-          <input type="text" id="searchContent" placeholder="Cari ID, judul, pilar..." oninput="renderContentTable()" style="min-width:220px;" />
-          <select id="filterMonth" onchange="renderContentTable()">
-            <option value="">Semua Bulan</option>
-            <option value="2026-12">Desember 2026</option>
-            <option value="2027-01">Januari 2027</option>
-            <option value="2027-02">Februari 2027</option>
-            <option value="2027-03">Maret 2027</option>
-            <option value="2027-04">April 2027</option>
-            <option value="2027-05">Mei 2027</option>
-            <option value="2027-06">Juni 2027</option>
-          </select>
-          <select id="filterFormat" onchange="renderContentTable()">
-            <option value="">Semua Format</option>
-            <option value="Feed">Feed</option>
-            <option value="Reels">Reels/Shorts</option>
-          </select>
+      <!-- TAB 3: UCAPAN HARI BESAR -->
+      <section id="tab-holiday" class="tab-panel">
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h2 style="font-size:17px;font-weight:800;color:var(--text);">Daftar Ucapan Hari Besar</h2>
+              <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">Agenda peringatan nasional & hari besar resmi.</p>
+            </div>
+            <div class="toolbar-group">
+              <button class="btn" onclick="loadAllData()">↻ Sync Sheets</button>
+              <button class="btn btn-primary" onclick="openHolidayModal()">+ Tambah Hari Besar</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Nama Hari Besar / Momentum</th>
+                  <th>Kategori / Jenis</th>
+                  <th>Status Produksi</th>
+                  <th>Status Publikasi</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="holidayTableBody">
+                <tr><td colspan="6" style="text-align:center;color:#64748b;">Memuat data hari besar...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <div class="toolbar-group">
-          <button class="btn" onclick="loadAllData()">↻ Sync Sheets</button>
-          <button class="btn btn-primary" onclick="openContentModal()">+ Tambah Konten</button>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Tanggal</th>
-              <th>Format</th>
-              <th>Pilar</th>
-              <th>Judul / Tema Konten</th>
-              <th>Status Produksi</th>
-              <th>Status Publikasi</th>
-              <th>Materi</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="contentTableBody">
-            <tr><td colspan="9" style="text-align:center;color:#64748b;">Memuat data dari Google Sheets...</td></tr>
-          </tbody>
-        </table>
-      </div>
+      </section>
     </div>
-  </section>
 
-  <!-- TAB 3: UCAPAN HARI BESAR -->
-  <section id="tab-holiday" class="tab-panel">
-    <div class="card">
-      <div class="toolbar">
+    <!-- KOLOM KANAN: SIDEBAR 4 KOTAK RINGKASAN (TETAP DI SAMPING KANAN) -->
+    <aside class="stats-sidebar" aria-label="Ringkasan Data">
+      <div class="stat-card">
         <div>
-          <h2 style="font-size:17px;font-weight:800;color:var(--text);">Daftar Ucapan Hari Besar</h2>
-          <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">Agenda peringatan nasional & hari besar resmi.</p>
+          <h3>Total Konten</h3>
+          <p id="statTotal">0</p>
         </div>
-        <div class="toolbar-group">
-          <button class="btn" onclick="loadAllData()">↻ Sync Sheets</button>
-          <button class="btn btn-primary" onclick="openHolidayModal()">+ Tambah Hari Besar</button>
+        <div class="stat-icon">📋</div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <h3>Selesai</h3>
+          <p id="statDone">0</p>
         </div>
+        <div class="stat-icon" style="background:#ecfdf5;color:#059669;">✓</div>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Tanggal</th>
-              <th>Nama Hari Besar / Momentum</th>
-              <th>Kategori / Jenis</th>
-              <th>Status Produksi</th>
-              <th>Status Publikasi</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="holidayTableBody">
-            <tr><td colspan="6" style="text-align:center;color:#64748b;">Memuat data hari besar...</td></tr>
-          </tbody>
-        </table>
+      <div class="stat-card">
+        <div>
+          <h3>Hari Besar</h3>
+          <p id="statHoliday">0</p>
+        </div>
+        <div class="stat-icon" style="background:#fffbeb;color:#d97706;">★</div>
       </div>
-    </div>
-  </section>
+    </aside>
+  </div>
 </main>
 
 <footer>
@@ -824,7 +940,6 @@
     return `${d} ${MONTH_NAMES[m - 1].slice(0,3)} ${y}`;
   }
 
-  // Mapping 12 kolom PERSIS sesuai Content Plan di Sheets
   function parseContentItem(r) {
     const id = getExact(r, 'ID', '-');
     const date = normalizeDate(getExact(r, 'Tanggal Publikasi', ''));
@@ -863,7 +978,6 @@
     ];
   }
 
-  // Mapping 9 kolom PERSIS sesuai Ucapan Hari Besar di Sheets
   function parseHolidayItem(r) {
     const date = normalizeDate(getExact(r, 'Tanggal', ''));
     const name = getExact(r, 'Nama Hari Besar / Momentum', '-');
@@ -910,7 +1024,7 @@
       }
     } catch (err) {
       console.error(err);
-      setSyncState('error', 'Gagal terhubung');
+      setSyncState('error', 'Error');
       showToast('Gagal memuat data: ' + err.message);
     }
   }
@@ -923,12 +1037,9 @@
     const contents = rawContent.map(parseContentItem);
     const holidays = rawHolidays.map(parseHolidayItem);
 
-    const feedCount = contents.filter(c => String(c.format).toLowerCase().includes('feed')).length;
-    const reelsCount = contents.filter(c => String(c.format).toLowerCase().includes('reel') || String(c.format).toLowerCase().includes('short')).length;
     const doneCount = contents.filter(isItemDone).length;
 
     document.getElementById('statTotal').textContent = contents.length;
-    document.getElementById('statFormat').textContent = `${feedCount} / ${reelsCount}`;
     document.getElementById('statDone').textContent = doneCount;
     document.getElementById('statHoliday').textContent = holidays.length;
 
