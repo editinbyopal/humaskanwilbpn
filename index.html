@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalender Humas Kanwil ATR/BPN Jawa Tengah (Des 2026 – Jun 2027)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #0284c7;
+      --accent-light: #e0f2fe;
+      --holiday: #d97706;
+      --holiday-bg: #fffbeb;
+      --holiday-border: #fde68a;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow-float: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(29, 78, 216, 0.07) 0px, transparent 45%),
+        radial-gradient(at 100% 0%, rgba(2, 132, 199, 0.06) 0px, transparent 40%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Minimal Header */
+    header {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px 0 88px;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+
+    .nav-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 0;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
+    }
+    .brand h1 { font-size: 16px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+    .brand small { display: block; font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+    .sync-status {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+    .dot.loading { background: #f59e0b; animation: pulse 1s infinite; }
+    .dot.error { background: #ef4444; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    /* Floating Vertical Dock on the Left Side (sesuai kotak merah) */
+    .floating-left-dock {
+      position: fixed;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px 8px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-float);
+    }
+
+    .dock-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 19px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.18s ease;
+    }
+
+    .dock-btn:hover {
+      background: #f1f5f9;
+      color: var(--text);
+      transform: scale(1.06);
+    }
+
+    .dock-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+    }
+
+    /* Tooltip melayang saat hover tombol dock */
+    .dock-btn::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 56px;
+      white-space: nowrap;
+      background: #0f172a;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-6px);
+      transition: all 0.16s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    }
+
+    .dock-btn:hover::after {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Main Layout (beri ruang kiri agar tidak tertutup dock) */
+    main {
+      max-width: 1320px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 20px 0 88px;
+      flex: 1;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Stats */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-box {
+      background: var(--surface);
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .stat-box h3 { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .stat-box p { font-size: 26px; font-weight: 800; color: var(--text); margin-top: 4px; letter-spacing: -0.02em; }
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    button.btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button.btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+    button.btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+    }
+    button.btn-primary:hover { background: var(--primary-hover); }
+    button.btn-danger {
+      background: #fff;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+    button.btn-danger:hover { background: var(--danger-bg); }
+    button.btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+
+    input, select, textarea {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--text);
+      background: #fff;
+      transition: all 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    /* Calendar Grid */
+    .cal-header-month { font-size: 19px; font-weight: 800; color: var(--text); min-width: 180px; text-align: center; }
+    .cal-legend { display: flex; gap: 14px; font-size: 12px; font-weight: 500; color: var(--text-secondary); flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .swatch { width: 10px; height: 10px; border-radius: 50%; }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .cal-day-name {
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      text-align: center;
+      padding: 12px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .cal-cell {
+      min-height: 118px;
+      background: #fff;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: background 0.15s;
+    }
+    .cal-cell:hover { background: #f8fafc; }
+    .cal-cell.outside { opacity: 0.42; background: #f8fafc; }
+    .cal-cell.today { background: var(--primary-light); box-shadow: inset 0 0 0 2px var(--primary); }
+    .cal-date-num { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+    .cal-cell.sunday .cal-date-num { color: var(--danger); }
+
+    .badge-item {
+      font-size: 11px;
+      padding: 4px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      line-height: 1.3;
+      font-weight: 600;
+      word-break: break-word;
+      border-left: 3px solid transparent;
+      transition: transform 0.1s;
+    }
+    .badge-item:hover { transform: translateY(-1px); }
+    .badge-feed { background: var(--primary-light); color: var(--primary-hover); border-left-color: var(--primary); }
+    .badge-reels { background: var(--accent-light); color: #0369a1; border-left-color: var(--accent); }
+    .badge-holiday { background: var(--holiday-bg); color: #92400e; border-left-color: var(--holiday); }
+    .badge-done { opacity: 0.65; text-decoration: line-through; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      background: #f8fafc;
+      color: var(--text-secondary);
+      text-align: left;
+      padding: 13px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 14px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+      line-height: 1.45;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: #f8fafc; }
+    tbody tr.row-done td { opacity: 0.68; }
+    tbody tr.row-done .cell-title { text-decoration: line-through; }
+
+    .check-done {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .status-select {
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      min-width: 128px;
+    }
+    .status-select.is-done {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: #a7f3d0;
+    }
+    .status-select.is-progress {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-feed { background: var(--primary-light); color: var(--primary); }
+    .pill-reels { background: var(--accent-light); color: #0369a1; }
+    .pill-holiday { background: var(--holiday-bg); color: #92400e; border: 1px solid var(--holiday-border); }
+
+    a.doc-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 5px 10px;
+      background: var(--primary-light);
+      border-radius: 8px;
+      display: inline-block;
+      font-size: 12px;
+    }
+    a.doc-link:hover { background: #dbeafe; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.2);
+    }
+    .modal h2 { font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 16px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 1200;
+      display: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 20px 20px 88px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 0 16px; }
+      main { padding: 0 12px 90px; }
+      footer { padding: 16px 16px 90px; }
+      .floating-left-dock {
+        top: auto;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        flex-direction: row;
+        padding: 8px 12px;
+      }
+      .dock-btn::after { display: none; }
+      .cal-cell { min-height: 78px; padding: 4px; }
+      .badge-item { font-size: 9px; padding: 2px 4px; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating Vertical Left Dock (di area sisi kiri tengah) -->
+<nav class="floating-left-dock" aria-label="Navigasi Utama">
+  <button class="dock-btn active" data-label="Kalender Humas" onclick="switchTab('kalender', this)">📅</button>
+  <button class="dock-btn" data-label="Content Plan" onclick="switchTab('content', this)">📋</button>
+  <button class="dock-btn" data-label="Ucapan Hari Besar" onclick="switchTab('holiday', this)">★</button>
+</nav>
+
+<header>
+  <div class="nav-container">
+    <div class="brand">
+      <div class="brand-icon">BPN</div>
+      <div>
+        <h1>Kalender Humas Kanwil ATR/BPN Jateng</h1>
+        <small>Workspace Konten & Publikasi • Des 2026 – Jun 2027</small>
+      </div>
+    </div>
+    <div class="sync-status" id="syncStatus">
+      <span class="dot loading" id="syncDot"></span>
+      <span id="syncText">Menghubungkan...</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Summary Stats -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <div>
+        <h3>Total Agenda Konten</h3>
+        <p id="statTotal">0</p>
+      </div>
+      <div class="stat-icon">📋</div>
+    </div>
+    <div class="stat-box">
+      <div>
+        <h3>Feed / Reels & Shorts</h3>
+        <p id="statFormat">0 / 0</p>
+      </div>
+      <div class="stat-icon" style="background:#e0f2fe;color:#0284c7;">🎬</div>
+    </div>
+    <div class="stat-box">
+      <div>
+        <h3>Selesai / Tayang</h3>
+        <p id="statDone">0</p>
+      </div>
+      <div class="stat-icon" style="background:#ecfdf5;color:#059669;">✓</div>
+    </div>
+    <div class="stat-box">
+      <div>
+        <h3>Ucapan Hari Besar</h3>
+        <p id="statHoliday">0</p>
+      </div>
+      <div class="stat-icon" style="background:#fffbeb;color:#d97706;">★</div>
+    </div>
+  </div>
+
+  <!-- TAB 1: KALENDER HUMAS -->
+  <section id="tab-kalender" class="tab-panel active">
+    <div class="card">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <button class="btn" onclick="changeMonth(-1)">← Prev</button>
+          <div class="cal-header-month" id="calMonthLabel">Desember 2026</div>
+          <button class="btn" onclick="changeMonth(1)">Next →</button>
+        </div>
+        <div class="cal-legend">
+          <span class="legend-item"><span class="swatch" style="background:#1d4ed8;"></span> Feed (Selasa)</span>
+          <span class="legend-item"><span class="swatch" style="background:#0284c7;"></span> Reels/Shorts (Sabtu)</span>
+          <span class="legend-item"><span class="swatch" style="background:#d97706;"></span> Ucapan Hari Besar</span>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn" onclick="loadAllData()">↻ Muat Ulang</button>
+          <button class="btn btn-primary" onclick="openContentModal()">+ Tambah Agenda</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="calendarGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: CONTENT PLAN -->
+  <section id="tab-content" class="tab-panel">
+    <div class="card">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <input type="text" id="searchContent" placeholder="Cari ID, judul, pilar..." oninput="renderContentTable()" style="min-width:220px;" />
+          <select id="filterMonth" onchange="renderContentTable()">
+            <option value="">Semua Bulan</option>
+            <option value="2026-12">Desember 2026</option>
+            <option value="2027-01">Januari 2027</option>
+            <option value="2027-02">Februari 2027</option>
+            <option value="2027-03">Maret 2027</option>
+            <option value="2027-04">April 2027</option>
+            <option value="2027-05">Mei 2027</option>
+            <option value="2027-06">Juni 2027</option>
+          </select>
+          <select id="filterFormat" onchange="renderContentTable()">
+            <option value="">Semua Format</option>
+            <option value="Feed">Feed</option>
+            <option value="Reels">Reels/Shorts</option>
+          </select>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn" onclick="loadAllData()">↻ Sync Sheets</button>
+          <button class="btn btn-primary" onclick="openContentModal()">+ Tambah Konten</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:44px;text-align:center;">✓</th>
+              <th>ID</th>
+              <th>Tanggal</th>
+              <th>Format</th>
+              <th>Pilar</th>
+              <th>Judul / Ide Konten</th>
+              <th>Status Pengerjaan</th>
+              <th>Status Publikasi</th>
+              <th>Materi</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="contentTableBody">
+            <tr><td colspan="10" style="text-align:center;color:#64748b;">Memuat data dari Google Sheets...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: UCAPAN HARI BESAR -->
+  <section id="tab-holiday" class="tab-panel">
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <h2 style="font-size:17px;font-weight:800;color:var(--text);">Daftar Ucapan Hari Besar</h2>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">Agenda peringatan nasional & hari besar resmi.</p>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn" onclick="loadAllData()">↻ Sync Sheets</button>
+          <button class="btn btn-primary" onclick="openHolidayModal()">+ Tambah Hari Besar</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:44px;text-align:center;">✓</th>
+              <th>Tanggal</th>
+              <th>Nama Hari Besar / Peringatan</th>
+              <th>Keterangan / Konsep</th>
+              <th>Status Pengerjaan</th>
+              <th>Status Publikasi</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="holidayTableBody">
+            <tr><td colspan="7" style="text-align:center;color:#64748b;">Memuat data hari besar...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Kalender Humas Kanwil ATR/BPN Jawa Tengah • Tersinkronisasi langsung dengan Google Sheets
+</footer>
+
+<!-- Modal Content Plan -->
+<div class="modal-backdrop" id="contentModal">
+  <div class="modal">
+    <h2 id="contentModalTitle">Tambah Agenda Konten</h2>
+    <input type="hidden" id="cRowIndex" />
+    <div class="form-grid">
+      <div class="form-group">
+        <label>ID Konten</label>
+        <input type="text" id="cId" placeholder="CP-053" />
+      </div>
+      <div class="form-group">
+        <label>Tanggal Publikasi</label>
+        <input type="date" id="cDate" />
+      </div>
+      <div class="form-group">
+        <label>Format Konten</label>
+        <select id="cFormat">
+          <option value="Feed">Feed</option>
+          <option value="Reels/Shorts">Reels/Shorts</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Pilar / Kategori</label>
+        <input type="text" id="cPillar" placeholder="Edukasi PTSL, Layanan Digital, dll." />
+      </div>
+      <div class="form-group">
+        <label>Status Pengerjaan</label>
+        <select id="cWorkStatus">
+          <option value="Belum Mulai">Belum Mulai</option>
+          <option value="Drafting">Drafting</option>
+          <option value="Desain / Edit">Desain / Edit</option>
+          <option value="Review">Review</option>
+          <option value="Selesai">Selesai</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Status Publikasi</label>
+        <select id="cPubStatus">
+          <option value="Terjadwal">Terjadwal</option>
+          <option value="Siap Tayang">Siap Tayang</option>
+          <option value="Published">Published</option>
+          <option value="Ditunda">Ditunda</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Judul / Ide Konten</label>
+        <textarea id="cTitle" rows="3" placeholder="Tulis judul atau ringkasan ide konten..."></textarea>
+      </div>
+      <div class="form-group full">
+        <label>Link Materi (otomatis ke tab Google Docs jika dikosongkan)</label>
+        <input type="url" id="cLink" placeholder="https://docs.google.com/..." />
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal('contentModal')">Batal</button>
+      <button class="btn btn-primary" onclick="saveContent()">Simpan ke Google Sheets</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Hari Besar -->
+<div class="modal-backdrop" id="holidayModal">
+  <div class="modal">
+    <h2 id="holidayModalTitle">Tambah Ucapan Hari Besar</h2>
+    <input type="hidden" id="hRowIndex" />
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Tanggal</label>
+        <input type="date" id="hDate" />
+      </div>
+      <div class="form-group">
+        <label>Nama Hari Besar</label>
+        <input type="text" id="hName" placeholder="Contoh: Hari Lahir Pancasila" />
+      </div>
+      <div class="form-group">
+        <label>Status Pengerjaan</label>
+        <select id="hWorkStatus">
+          <option value="Belum Mulai">Belum Mulai</option>
+          <option value="Drafting">Drafting</option>
+          <option value="Desain / Edit">Desain / Edit</option>
+          <option value="Review">Review</option>
+          <option value="Selesai">Selesai</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Status Publikasi</label>
+        <select id="hPubStatus">
+          <option value="Terjadwal">Terjadwal</option>
+          <option value="Siap Tayang">Siap Tayang</option>
+          <option value="Published">Published</option>
+          <option value="Ditunda">Ditunda</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Keterangan / Konsep Ucapan</label>
+        <textarea id="hNote" rows="2" placeholder="Catatan visual / caption singkat..."></textarea>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal('holidayModal')">Batal</button>
+      <button class="btn btn-primary" onclick="saveHoliday()">Simpan ke Google Sheets</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const API_URL = "https://script.google.com/macros/s/AKfycbw27vptksaEsbIxPWYnGSBMFNhF65pC9YAu5FBLR0L81exKge65YyQVJPxyj08diAuwzQ/exec";
+
+  const DOC_TABS = {
+    '2026-12': 'https://docs.google.com/document/d/1nV7AuopMbsd09Sz-qDcYC04BCQ-C5KPwWxU3DDOnZrA/edit?tab=t.0',
+    '2027-01': 'https://docs.google.com/document/d/1nV7AuopMbsd09Sz-qDcYC04BCQ-C5KPwWxU3DDOnZrA/edit?tab=t.phruwp44ke50',
+    '2027-02': 'https://docs.google.com/document/d/1nV7AuopMbsd09Sz-qDcYC04BCQ-C5KPwWxU3DDOnZrA/edit?tab=t.uizpbnvbuj2h',
+    '2027-03': 'https://docs.google.com/document/d/1nV7AuopMbsd09Sz-qDcYC04BCQ-C5KPwWxU3DDOnZrA/edit?tab=t.clvni8vqgxeu',
+    '2027-04': 'https://docs.google.com/document/d/1nV7AuopMbsd09Sz-qDcYC04BCQ-C5KPwWxU3DDOnZrA/edit?tab=t.hnxkyzywbz90',
+    '2027-05': 'https://docs.google.com/document/d/1nV7AuopMbsd09Sz-qDcYC04BCQ-C5KPwWxU3DDOnZrA/edit?tab=t.z81qyqizy7xg',
+    '2027-06': 'https://docs.google.com/document/d/1nV7AuopMbsd09Sz-qDcYC04BCQ-C5KPwWxU3DDOnZrA/edit?tab=t.yg3dich3fhds'
+  };
+
+  const WORK_OPTIONS = ['Belum Mulai', 'Drafting', 'Desain / Edit', 'Review', 'Selesai'];
+  const PUB_OPTIONS = ['Terjadwal', 'Siap Tayang', 'Published', 'Ditunda'];
+
+  let rawContent = [];
+  let rawHolidays = [];
+  let currentYear = 2026;
+  let currentMonth = 11; // Desember 2026
+
+  const MONTH_NAMES = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const DAY_NAMES = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  function setSyncState(state, text) {
+    const dot = document.getElementById('syncDot');
+    const txt = document.getElementById('syncText');
+    dot.className = 'dot ' + (state === 'ok' ? '' : state);
+    txt.textContent = text;
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 2800);
+  }
+
+  function pickVal(obj, keywords, fallback = '') {
+    const keys = Object.keys(obj);
+    for (const kw of keywords) {
+      const found = keys.find(k => k.toLowerCase().includes(kw.toLowerCase()));
+      if (found && obj[found] !== undefined && obj[found] !== null && obj[found] !== '') {
+        return obj[found];
+      }
+    }
+    return fallback;
+  }
+
+  // FIX: Deteksi jika kolom Status Publikasi di Sheets tidak sengaja terisi string tanggal ISO (misal "2026-12-22T17:00:00.000Z")
+  function sanitizeStatus(val, fallback) {
+    const s = String(val || '').trim();
+    if (!s) return fallback;
+    if (/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?/.test(s)) return fallback;
+    return s;
+  }
+
+  function normalizeDate(val) {
+    if (!val) return '';
+    if (typeof val === 'string') {
+      const s = val.trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+      return '';
+    }
+    const d = new Date(val);
+    if (isNaN(d.getTime())) return '';
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function dateForSheet(dateStr) {
+    if (!dateStr) return '';
+    return String(dateStr).slice(0, 10);
+  }
+
+  function getDocLink(dateStr, existingLink) {
+    if (existingLink && String(existingLink).startsWith('http')) return existingLink;
+    if (!dateStr) return DOC_TABS['2026-12'];
+    const ym = dateStr.slice(0, 7);
+    return DOC_TABS[ym] || DOC_TABS['2026-12'];
+  }
+
+  function formatDisplayDate(dateStr) {
+    if (!dateStr) return '-';
+    const [y, m, d] = dateStr.split('-').map(Number);
+    if (!y || !m || !d) return dateStr;
+    return `${d} ${MONTH_NAMES[m - 1].slice(0,3)} ${y}`;
+  }
+
+  async function loadAllData() {
+    setSyncState('loading', 'Menyinkronkan...');
+    try {
+      const res = await fetch(`${API_URL}?action=getAll`);
+      const data = await res.json();
+      if (data.status === 'ok') {
+        rawContent = (data.content || []).filter(r => Object.values(r).some((v, i) => i > 0 && v !== ''));
+        rawHolidays = (data.holidays || []).filter(r => Object.values(r).some((v, i) => i > 0 && v !== ''));
+        setSyncState('ok', 'Live Sync Aktif');
+        renderAll();
+      } else {
+        throw new Error(data.message || 'Gagal memuat');
+      }
+    } catch (err) {
+      console.error(err);
+      setSyncState('error', 'Gagal terhubung');
+      showToast('Gagal memuat data: ' + err.message);
+    }
+  }
+
+  function parseContentItem(r) {
+    const id = pickVal(r, ['id', 'kode'], '-');
+    // Prioritaskan kolom 'tanggal' tepat, hindari mengambil kolom 'status publikasi'
+    const rawDate = pickVal(r, ['tanggal publikasi', 'tanggal', 'date', 'jadwal'], '');
+    const date = normalizeDate(rawDate);
+    const format = pickVal(r, ['format', 'jenis', 'tipe'], 'Feed');
+    const pillar = pickVal(r, ['pilar', 'kategori', 'topik'], '-');
+    const title = pickVal(r, ['judul', 'ide', 'konten', 'tema'], '-');
+    const workRaw = pickVal(r, ['pengerjaan', 'progres', 'progress', 'produksi'], pickVal(r, ['status'], 'Belum Mulai'));
+    const pubRaw = pickVal(r, ['status publikasi', 'publikasi', 'tayang', 'publish'], 'Terjadwal');
+    const workStatus = sanitizeStatus(workRaw, 'Belum Mulai');
+    const pubStatus = sanitizeStatus(pubRaw, 'Terjadwal');
+    const linkRaw = pickVal(r, ['link', 'materi', 'brief'], '');
+    return {
+      _rowIndex: r._rowIndex,
+      id, date, format, pillar, title,
+      workStatus, pubStatus,
+      link: getDocLink(date, linkRaw)
+    };
+  }
+
+  function parseHolidayItem(r) {
+    const date = normalizeDate(pickVal(r, ['tanggal', 'date'], ''));
+    const name = pickVal(r, ['hari besar', 'nama', 'ucapan', 'peringatan', 'event'], '-');
+    const note = pickVal(r, ['keterangan', 'catatan', 'konsep', 'note'], '-');
+    const workStatus = sanitizeStatus(pickVal(r, ['pengerjaan', 'progres', 'progress', 'produksi'], 'Belum Mulai'), 'Belum Mulai');
+    const pubStatus = sanitizeStatus(pickVal(r, ['status publikasi', 'publikasi', 'tayang', 'publish'], 'Terjadwal'), 'Terjadwal');
+    return {
+      _rowIndex: r._rowIndex,
+      date, name, note,
+      workStatus, pubStatus
+    };
+  }
+
+  function isItemDone(c) {
+    return String(c.pubStatus).toLowerCase() === 'published' || String(c.workStatus).toLowerCase() === 'selesai';
+  }
+
+  function renderAll() {
+    const contents = rawContent.map(parseContentItem);
+    const holidays = rawHolidays.map(parseHolidayItem);
+
+    const feedCount = contents.filter(c => String(c.format).toLowerCase().includes('feed')).length;
+    const reelsCount = contents.filter(c => String(c.format).toLowerCase().includes('reel') || String(c.format).toLowerCase().includes('short')).length;
+    const doneCount = contents.filter(isItemDone).length;
+
+    document.getElementById('statTotal').textContent = contents.length;
+    document.getElementById('statFormat').textContent = `${feedCount} / ${reelsCount}`;
+    document.getElementById('statDone').textContent = doneCount;
+    document.getElementById('statHoliday').textContent = holidays.length;
+
+    renderCalendar(contents, holidays);
+    renderContentTable(contents);
+    renderHolidayTable(holidays);
+  }
+
+  function changeMonth(delta) {
+    currentMonth += delta;
+    if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+    if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+    renderAll();
+  }
+
+  function renderCalendar(contents, holidays) {
+    document.getElementById('calMonthLabel').textContent = `${MONTH_NAMES[currentMonth]} ${currentYear}`;
+    const grid = document.getElementById('calendarGrid');
+    grid.innerHTML = '';
+
+    DAY_NAMES.forEach(d => {
+      const el = document.createElement('div');
+      el.className = 'cal-day-name';
+      el.textContent = d;
+      grid.appendChild(el);
+    });
+
+    const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+    const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
+    const totalCells = Math.ceil((firstDay + daysInMonth) / 7) * 7;
+    const todayStr = normalizeDate(new Date());
+
+    for (let i = 0; i < totalCells; i++) {
+      let y = currentYear, m = currentMonth, d, outside = false;
+      if (i < firstDay) {
+        d = prevMonthDays - firstDay + 1 + i;
+        m--; if (m < 0) { m = 11; y--; }
+        outside = true;
+      } else if (i >= firstDay + daysInMonth) {
+        d = i - firstDay - daysInMonth + 1;
+        m++; if (m > 11) { m = 0; y++; }
+        outside = true;
+      } else {
+        d = i - firstDay + 1;
+      }
+
+      const dateStr = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const cell = document.createElement('div');
+      cell.className = 'cal-cell' + (outside ? ' outside' : '') + (i % 7 === 0 ? ' sunday' : '') + (dateStr === todayStr ? ' today' : '');
+
+      const num = document.createElement('div');
+      num.className = 'cal-date-num';
+      num.textContent = d;
+      cell.appendChild(num);
+
+      holidays.filter(h => h.date === dateStr).forEach(h => {
+        const b = document.createElement('div');
+        const doneClass = isItemDone(h) ? ' badge-done' : '';
+        b.className = `badge-item badge-holiday${doneClass}`;
+        b.textContent = `★ ${h.name}`;
+        b.title = `${h.name} (${h.workStatus} / ${h.pubStatus}) — klik untuk edit`;
+        b.onclick = () => openHolidayModal(h);
+        cell.appendChild(b);
+      });
+
+      contents.filter(c => c.date === dateStr).forEach(c => {
+        const b = document.createElement('div');
+        const isReels = String(c.format).toLowerCase().includes('reel') || String(c.format).toLowerCase().includes('short');
+        const doneClass = isItemDone(c) ? ' badge-done' : '';
+        b.className = `badge-item ${isReels ? 'badge-reels' : 'badge-feed'}${doneClass}`;
+        b.textContent = `${c.id} • ${c.title}`;
+        b.title = `${c.title} (${c.workStatus} / ${c.pubStatus}) — klik untuk edit`;
+        b.onclick = () => openContentModal(c);
+        cell.appendChild(b);
+      });
+
+      grid.appendChild(cell);
+    }
+  }
+
+  function buildSelectOptions(options, current) {
+    const clean = options.includes(current) ? current : options[0];
+    return options.map(opt => `<option value="${escapeHtml(opt)}" ${opt === clean ? 'selected' : ''}>${escapeHtml(opt)}</option>`).join('');
+  }
+
+  function renderContentTable(contentsArg) {
+    const contents = contentsArg || rawContent.map(parseContentItem);
+    const q = document.getElementById('searchContent').value.toLowerCase();
+    const mFilter = document.getElementById('filterMonth').value;
+    const fFilter = document.getElementById('filterFormat').value.toLowerCase();
+
+    const filtered = contents.filter(c => {
+      if (mFilter && (!c.date || !c.date.startsWith(mFilter))) return false;
+      if (fFilter && !String(c.format).toLowerCase().includes(fFilter)) return false;
+      if (q && !`${c.id} ${c.title} ${c.pillar} ${c.workStatus} ${c.pubStatus}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const tbody = document.getElementById('contentTableBody');
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#64748b;">Tidak ada agenda yang sesuai filter.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(c => {
+      const isReels = String(c.format).toLowerCase().includes('reel') || String(c.format).toLowerCase().includes('short');
+      const done = isItemDone(c);
+      const workCls = c.workStatus.toLowerCase() === 'selesai' ? 'is-done' : (c.workStatus.toLowerCase() !== 'belum mulai' ? 'is-progress' : '');
+      const pubCls = c.pubStatus.toLowerCase() === 'published' ? 'is-done' : (c.pubStatus.toLowerCase() === 'siap tayang' ? 'is-progress' : '');
+
+      return `<tr class="${done ? 'row-done' : ''}">
+        <td style="text-align:center;">
+          <input type="checkbox" class="check-done" ${done ? 'checked' : ''} title="Tandai Selesai & Published" onchange="quickToggleDone('content', ${c._rowIndex}, this.checked)" />
+        </td>
+        <td><strong>${escapeHtml(c.id)}</strong></td>
+        <td style="white-space:nowrap;">${formatDisplayDate(c.date)}</td>
+        <td><span class="pill ${isReels ? 'pill-reels' : 'pill-feed'}">${escapeHtml(c.format)}</span></td>
+        <td>${escapeHtml(c.pillar)}</td>
+        <td class="cell-title">${escapeHtml(c.title)}</td>
+        <td>
+          <select class="status-select ${workCls}" onchange="quickUpdateStatus('content', ${c._rowIndex}, 'work', this.value)">
+            ${buildSelectOptions(WORK_OPTIONS, c.workStatus)}
+          </select>
+        </td>
+        <td>
+          <select class="status-select ${pubCls}" onchange="quickUpdateStatus('content', ${c._rowIndex}, 'pub', this.value)">
+            ${buildSelectOptions(PUB_OPTIONS, c.pubStatus)}
+          </select>
+        </td>
+        <td><a class="doc-link" href="${c.link}" target="_blank" rel="noopener">Brief ↗</a></td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-sm" onclick='openContentModal(${JSON.stringify(c)})'>Edit</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteRow('Content Plan', ${c._rowIndex})">Hapus</button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  function renderHolidayTable(holidaysArg) {
+    const holidays = holidaysArg || rawHolidays.map(parseHolidayItem);
+    const tbody = document.getElementById('holidayTableBody');
+
+    if (!holidays.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#64748b;">Belum ada data hari besar.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = holidays.map(h => {
+      const done = isItemDone(h);
+      const workCls = h.workStatus.toLowerCase() === 'selesai' ? 'is-done' : (h.workStatus.toLowerCase() !== 'belum mulai' ? 'is-progress' : '');
+      const pubCls = h.pubStatus.toLowerCase() === 'published' ? 'is-done' : (h.pubStatus.toLowerCase() === 'siap tayang' ? 'is-progress' : '');
+
+      return `<tr class="${done ? 'row-done' : ''}">
+        <td style="text-align:center;">
+          <input type="checkbox" class="check-done" ${done ? 'checked' : ''} title="Tandai Selesai & Published" onchange="quickToggleDone('holiday', ${h._rowIndex}, this.checked)" />
+        </td>
+        <td style="white-space:nowrap;"><strong>${formatDisplayDate(h.date)}</strong></td>
+        <td class="cell-title"><span class="pill pill-holiday">${escapeHtml(h.name)}</span></td>
+        <td>${escapeHtml(h.note)}</td>
+        <td>
+          <select class="status-select ${workCls}" onchange="quickUpdateStatus('holiday', ${h._rowIndex}, 'work', this.value)">
+            ${buildSelectOptions(WORK_OPTIONS, h.workStatus)}
+          </select>
+        </td>
+        <td>
+          <select class="status-select ${pubCls}" onchange="quickUpdateStatus('holiday', ${h._rowIndex}, 'pub', this.value)">
+            ${buildSelectOptions(PUB_OPTIONS, h.pubStatus)}
+          </select>
+        </td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-sm" onclick='openHolidayModal(${JSON.stringify(h)})'>Edit</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteRow('Ucapan Hari Besar', ${h._rowIndex})">Hapus</button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  async function quickToggleDone(kind, rowIndex, isChecked) {
+    if (kind === 'content') {
+      const raw = rawContent.find(r => r._rowIndex === rowIndex);
+      if (!raw) return;
+      const item = parseContentItem(raw);
+      item.workStatus = isChecked ? 'Selesai' : 'Drafting';
+      item.pubStatus = isChecked ? 'Published' : 'Terjadwal';
+      const row = [item.id, dateForSheet(item.date), item.format, item.pillar, item.title, item.workStatus, item.pubStatus, item.link];
+      await sendPost({ action: 'update', sheet: 'Content Plan', rowIndex, row }, null, isChecked ? 'Ditandai selesai!' : 'Status dibuka kembali');
+    } else {
+      const raw = rawHolidays.find(r => r._rowIndex === rowIndex);
+      if (!raw) return;
+      const item = parseHolidayItem(raw);
+      item.workStatus = isChecked ? 'Selesai' : 'Drafting';
+      item.pubStatus = isChecked ? 'Published' : 'Terjadwal';
+      const row = [dateForSheet(item.date), item.name, item.note, item.workStatus, item.pubStatus];
+      await sendPost({ action: 'update', sheet: 'Ucapan Hari Besar', rowIndex, row }, null, isChecked ? 'Ditandai selesai!' : 'Status dibuka kembali');
+    }
+  }
+
+  async function quickUpdateStatus(kind, rowIndex, type, value) {
+    if (kind === 'content') {
+      const raw = rawContent.find(r => r._rowIndex === rowIndex);
+      if (!raw) return;
+      const item = parseContentItem(raw);
+      if (type === 'work') item.workStatus = value;
+      if (type === 'pub') item.pubStatus = value;
+      const row = [item.id, dateForSheet(item.date), item.format, item.pillar, item.title, item.workStatus, item.pubStatus, item.link];
+      await sendPost({ action: 'update', sheet: 'Content Plan', rowIndex, row }, null, 'Status diperbarui!');
+    } else {
+      const raw = rawHolidays.find(r => r._rowIndex === rowIndex);
+      if (!raw) return;
+      const item = parseHolidayItem(raw);
+      if (type === 'work') item.workStatus = value;
+      if (type === 'pub') item.pubStatus = value;
+      const row = [dateForSheet(item.date), item.name, item.note, item.workStatus, item.pubStatus];
+      await sendPost({ action: 'update', sheet: 'Ucapan Hari Besar', rowIndex, row }, null, 'Status hari besar diperbarui!');
+    }
+  }
+
+  function openContentModal(item = null) {
+    document.getElementById('contentModalTitle').textContent = item ? `Edit Konten (${item.id})` : 'Tambah Agenda Konten';
+    document.getElementById('cRowIndex').value = item ? item._rowIndex : '';
+    document.getElementById('cId').value = item ? item.id : `CP-${String(rawContent.length + 1).padStart(3, '0')}`;
+    document.getElementById('cDate').value = item ? item.date : '';
+    document.getElementById('cFormat').value = item ? item.format : 'Feed';
+    document.getElementById('cPillar').value = item ? item.pillar : '';
+    document.getElementById('cWorkStatus').value = item ? item.workStatus : 'Belum Mulai';
+    document.getElementById('cPubStatus').value = item ? item.pubStatus : 'Terjadwal';
+    document.getElementById('cTitle').value = item ? item.title : '';
+    document.getElementById('cLink').value = item ? item.link : '';
+    document.getElementById('contentModal').classList.add('open');
+  }
+
+  function openHolidayModal(item = null) {
+    document.getElementById('holidayModalTitle').textContent = item ? 'Edit Ucapan Hari Besar' : 'Tambah Ucapan Hari Besar';
+    document.getElementById('hRowIndex').value = item ? item._rowIndex : '';
+    document.getElementById('hDate').value = item ? item.date : '';
+    document.getElementById('hName').value = item ? item.name : '';
+    document.getElementById('hWorkStatus').value = item ? item.workStatus : 'Belum Mulai';
+    document.getElementById('hPubStatus').value = item ? item.pubStatus : 'Terjadwal';
+    document.getElementById('hNote').value = item ? item.note : '';
+    document.getElementById('holidayModal').classList.add('open');
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  async function saveContent() {
+    const rowIndex = document.getElementById('cRowIndex').value;
+    const id = document.getElementById('cId').value.trim();
+    const date = dateForSheet(document.getElementById('cDate').value);
+    const format = document.getElementById('cFormat').value;
+    const pillar = document.getElementById('cPillar').value.trim();
+    const workStatus = document.getElementById('cWorkStatus').value;
+    const pubStatus = document.getElementById('cPubStatus').value;
+    const title = document.getElementById('cTitle').value.trim();
+    const link = getDocLink(date, document.getElementById('cLink').value.trim());
+
+    if (!date || !title) {
+      alert('Tanggal dan Judul Konten wajib diisi.');
+      return;
+    }
+
+    const row = [id, date, format, pillar, title, workStatus, pubStatus, link];
+    const payload = rowIndex
+      ? { action: 'update', sheet: 'Content Plan', rowIndex: Number(rowIndex), row }
+      : { action: 'add', sheet: 'Content Plan', row };
+
+    await sendPost(payload, 'contentModal', rowIndex ? 'Konten diperbarui!' : 'Konten ditambahkan!');
+  }
+
+  async function saveHoliday() {
+    const rowIndex = document.getElementById('hRowIndex').value;
+    const date = dateForSheet(document.getElementById('hDate').value);
+    const name = document.getElementById('hName').value.trim();
+    const workStatus = document.getElementById('hWorkStatus').value;
+    const pubStatus = document.getElementById('hPubStatus').value;
+    const note = document.getElementById('hNote').value.trim();
+
+    if (!date || !name) {
+      alert('Tanggal dan Nama Hari Besar wajib diisi.');
+      return;
+    }
+
+    const row = [date, name, note, workStatus, pubStatus];
+    const payload = rowIndex
+      ? { action: 'update', sheet: 'Ucapan Hari Besar', rowIndex: Number(rowIndex), row }
+      : { action: 'add', sheet: 'Ucapan Hari Besar', row };
+
+    await sendPost(payload, 'holidayModal', rowIndex ? 'Hari besar diperbarui!' : 'Hari besar ditambahkan!');
+  }
+
+  async function deleteRow(sheet, rowIndex) {
+    if (!confirm('Yakin ingin menghapus baris ini dari Google Sheets?')) return;
+    await sendPost({ action: 'delete', sheet, rowIndex: Number(rowIndex) }, null, 'Baris berhasil dihapus.');
+  }
+
+  async function sendPost(payload, modalId, successMsg) {
+    setSyncState('loading', 'Menyimpan...');
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.status === 'ok') {
+        if (modalId) closeModal(modalId);
+        showToast(successMsg);
+        await loadAllData();
+      } else {
+        throw new Error(data.message || 'Gagal menyimpan');
+      }
+    } catch (err) {
+      console.error(err);
+      setSyncState('error', 'Gagal simpan');
+      alert('Terjadi kesalahan saat menyimpan ke Google Sheets: ' + err.message);
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  loadAllData();
+</script>
+</body>
+</html>
