@@ -236,8 +236,8 @@
 
     .workspace-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 230px;
-      gap: 18px;
+      grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 14px;
       align-items: start;
     }
 
@@ -256,23 +256,24 @@
 
     .stat-card {
       background: var(--surface);
-      padding: 10px 14px;
+      padding: 9px 11px;
       border-radius: 12px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
     .stat-card h3 {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
       font-weight: 600;
       line-height: 1.2;
+      white-space: nowrap;
     }
     .stat-card p {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--text);
       margin-top: 2px;
@@ -280,12 +281,12 @@
       line-height: 1;
     }
     .stat-icon {
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
       display: grid;
       place-items: center;
-      font-size: 15px;
+      font-size: 14px;
       background: var(--primary-light);
       color: var(--primary);
       flex-shrink: 0;
@@ -546,6 +547,7 @@
       .brand h1 { font-size: 13.5px; }
       .brand small { display: none; }
       .header-actions { gap: 5px; }
+      .theme-btn { width: 24px; height: 24px; font-size: 11px; }
       .admin-btn { padding: 4px 8px; font-size: 9.5px; }
       .sync-status { padding: 4px 8px; font-size: 9.5px; gap: 5px; }
       .sync-text-desktop { display: inline; }
@@ -558,16 +560,23 @@
         gap: 6px;
       }
       .stat-card {
-        padding: 8px 4px;
-        flex-direction: column;
+        padding: 7px 6px;
+        flex-direction: row;
         align-items: center;
-        text-align: center;
-        gap: 2px;
+        justify-content: space-between;
+        text-align: left;
+        gap: 4px;
         border-radius: 10px;
       }
-      .stat-card h3 { font-size: 9px; white-space: nowrap; }
-      .stat-card p { font-size: 14px; margin-top: 2px; }
-      .stat-icon { display: none; }
+      .stat-card h3 { font-size: 8.5px; white-space: nowrap; }
+      .stat-card p { font-size: 14px; margin-top: 1px; }
+      .stat-icon {
+        display: grid;
+        width: 24px;
+        height: 24px;
+        font-size: 12px;
+        border-radius: 6px;
+      }
 
       .card { padding: 12px; border-radius: 12px; }
       .toolbar { gap: 8px; margin-bottom: 10px; }
@@ -592,6 +601,111 @@
       .dock-btn::after { display: none; }
       .form-grid { grid-template-columns: 1fr; }
     }
+
+    /* DARK MODE */
+    body.dark-mode {
+      --bg: #0b1120;
+      --surface: #111827;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --primary-light: #1e293b;
+      --primary-border: #334155;
+      --accent-light: #0c4a6e;
+      --holiday-bg: #451a03;
+      --holiday-border: #78350f;
+      --success-bg: #064e3b;
+      --danger-bg: #450a0a;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+      --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.6);
+      background: var(--bg);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(29, 78, 216, 0.14) 0px, transparent 45%),
+        radial-gradient(at 100% 0%, rgba(2, 132, 199, 0.10) 0px, transparent 40%);
+      color: var(--text);
+    }
+    body.dark-mode header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+    body.dark-mode .floating-left-dock {
+      background: rgba(17, 24, 39, 0.9);
+      border-color: var(--border);
+    }
+    body.dark-mode .dock-btn:hover { background: #1e293b; color: #f8fafc; }
+    body.dark-mode .dock-btn::after { background: #1e293b; color: #f8fafc; }
+    body.dark-mode button.btn {
+      background: #1e293b;
+      color: var(--text);
+      border-color: #334155;
+    }
+    body.dark-mode button.btn:hover { background: #334155; }
+    body.dark-mode button.btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    body.dark-mode button.btn-primary:hover { background: var(--primary-hover); }
+    body.dark-mode button.btn-danger {
+      background: #1e293b;
+      color: #f87171;
+      border-color: #7f1d1d;
+    }
+    body.dark-mode button.btn-danger:hover { background: #450a0a; }
+    body.dark-mode input,
+    body.dark-mode select,
+    body.dark-mode textarea {
+      background: #0f172a;
+      color: var(--text);
+      border-color: #334155;
+    }
+    body.dark-mode .cal-day-name { background: #1e293b; color: var(--text-secondary); }
+    body.dark-mode .cal-cell { background: #111827; }
+    body.dark-mode .cal-cell:hover { background: #1e293b; }
+    body.dark-mode .cal-cell.outside { background: #0f172a; opacity: 0.45; }
+    body.dark-mode .cal-cell.today { background: #172554; }
+    body.dark-mode .badge-feed { background: #172554; color: #93c5fd; border-left-color: #3b82f6; }
+    body.dark-mode .badge-reels { background: #082f49; color: #7dd3fc; border-left-color: #0ea5e9; }
+    body.dark-mode .badge-holiday { background: #451a03; color: #fcd34d; border-left-color: #f59e0b; }
+    body.dark-mode th { background: #1e293b; color: var(--text-secondary); }
+    body.dark-mode td { border-bottom-color: #1e293b; }
+    body.dark-mode tbody tr:hover td { background: #1e293b; }
+    body.dark-mode tbody tr.row-progress td { background: #0c4a6e; }
+    body.dark-mode tbody tr.row-progress:hover td { background: #075985; }
+    body.dark-mode tbody tr.row-review td { background: #431407; }
+    body.dark-mode tbody tr.row-review:hover td { background: #7c2d12; }
+    body.dark-mode .status-select { background: #0f172a; color: var(--text); border-color: #334155; }
+    body.dark-mode .status-select.is-done,
+    body.dark-mode .status-badge.is-done { background: #064e3b; color: #6ee7b7; border-color: #065f46; }
+    body.dark-mode .status-select.is-progress,
+    body.dark-mode .status-badge.is-progress { background: #1e3a8a; color: #93c5fd; border-color: #1d4ed8; }
+    body.dark-mode .status-badge { background: #1e293b; color: var(--text-secondary); border-color: #334155; }
+    body.dark-mode .pill-feed { background: #172554; color: #93c5fd; }
+    body.dark-mode .pill-reels { background: #082f49; color: #7dd3fc; }
+    body.dark-mode .pill-holiday { background: #451a03; color: #fcd34d; border-color: #78350f; }
+    body.dark-mode a.doc-link { background: #1e3a8a; color: #93c5fd; }
+    body.dark-mode a.doc-link:hover { background: #1d4ed8; color: #fff; }
+    body.dark-mode .modal { background: #111827; color: var(--text); border: 1px solid #334155; }
+    body.dark-mode .stat-icon { background: #1e293b; }
+    body.dark-mode .toast { background: #f8fafc; color: #0f172a; }
+
+    .theme-btn {
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .theme-btn:hover { background: rgba(255, 255, 255, 0.28); transform: scale(1.06); }
   </style>
 </head>
 <body>
@@ -612,6 +726,7 @@
       </div>
     </div>
     <div class="header-actions">
+      <button class="theme-btn" id="themeBtn" onclick="toggleDarkMode()" title="Ganti Mode Gelap/Terang" aria-label="Ganti Mode Gelap/Terang">🌙</button>
       <button class="admin-btn" id="adminBtn" onclick="toggleAdminModal()">🔒 Admin</button>
       <div class="sync-status" id="syncStatus">
         <span class="dot loading" id="syncDot"></span>
@@ -1520,6 +1635,22 @@
   function escapeHtml(str) {
     return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   }
+
+
+  function applyTheme(isDark) {
+    document.body.classList.toggle('dark-mode', isDark);
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+  }
+
+  function toggleDarkMode() {
+    const isDark = !document.body.classList.contains('dark-mode');
+    localStorage.setItem('bpn_dark_mode', isDark ? '1' : '0');
+    applyTheme(isDark);
+  }
+
+  // Terapkan tema tersimpan saat halaman dibuka
+  applyTheme(localStorage.getItem('bpn_dark_mode') === '1');
 
   updateAdminUI();
   loadAllData();
