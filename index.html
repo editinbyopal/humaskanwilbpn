@@ -53,7 +53,6 @@
       flex-direction: column;
     }
 
-    /* Top Minimal Header */
     header {
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(12px);
@@ -109,7 +108,6 @@
     .dot.error { background: #ef4444; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
-    /* Floating Vertical Dock on the Left Side (sesuai kotak merah) */
     .floating-left-dock {
       position: fixed;
       left: 14px;
@@ -141,20 +139,12 @@
       place-items: center;
       transition: all 0.18s ease;
     }
-
-    .dock-btn:hover {
-      background: #f1f5f9;
-      color: var(--text);
-      transform: scale(1.06);
-    }
-
+    .dock-btn:hover { background: #f1f5f9; color: var(--text); transform: scale(1.06); }
     .dock-btn.active {
       background: linear-gradient(135deg, var(--primary), var(--accent));
       color: #fff;
       box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
     }
-
-    /* Tooltip melayang saat hover tombol dock */
     .dock-btn::after {
       content: attr(data-label);
       position: absolute;
@@ -172,13 +162,8 @@
       transition: all 0.16s ease;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
     }
+    .dock-btn:hover::after { opacity: 1; transform: translateX(0); }
 
-    .dock-btn:hover::after {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    /* Main Layout (beri ruang kiri agar tidak tertutup dock) */
     main {
       max-width: 1320px;
       width: 100%;
@@ -190,7 +175,6 @@
     .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Stats */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -220,7 +204,6 @@
       color: var(--primary);
     }
 
-    /* Card */
     .card {
       background: var(--surface);
       border-radius: var(--radius);
@@ -262,11 +245,7 @@
       box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
     }
     button.btn-primary:hover { background: var(--primary-hover); }
-    button.btn-danger {
-      background: #fff;
-      color: var(--danger);
-      border-color: #fecaca;
-    }
+    button.btn-danger { background: #fff; color: var(--danger); border-color: #fecaca; }
     button.btn-danger:hover { background: var(--danger-bg); }
     button.btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
 
@@ -285,7 +264,6 @@
       box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
     }
 
-    /* Calendar Grid */
     .cal-header-month { font-size: 19px; font-weight: 800; color: var(--text); min-width: 180px; text-align: center; }
     .cal-legend { display: flex; gap: 14px; font-size: 12px; font-weight: 500; color: var(--text-secondary); flex-wrap: wrap; }
     .legend-item { display: flex; align-items: center; gap: 6px; }
@@ -345,7 +323,6 @@
     .badge-holiday { background: var(--holiday-bg); color: #92400e; border-left-color: var(--holiday); }
     .badge-done { opacity: 0.65; text-decoration: line-through; }
 
-    /* Table */
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th {
@@ -371,12 +348,7 @@
     tbody tr.row-done td { opacity: 0.68; }
     tbody tr.row-done .cell-title { text-decoration: line-through; }
 
-    .check-done {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
+    .check-done { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
 
     .status-select {
       padding: 5px 8px;
@@ -388,25 +360,10 @@
       cursor: pointer;
       min-width: 128px;
     }
-    .status-select.is-done {
-      background: var(--success-bg);
-      color: var(--success);
-      border-color: #a7f3d0;
-    }
-    .status-select.is-progress {
-      background: var(--primary-light);
-      color: var(--primary);
-      border-color: var(--primary-border);
-    }
+    .status-select.is-done { background: var(--success-bg); color: var(--success); border-color: #a7f3d0; }
+    .status-select.is-progress { background: var(--primary-light); color: var(--primary); border-color: var(--primary-border); }
 
-    .pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
     .pill-feed { background: var(--primary-light); color: var(--primary); }
     .pill-reels { background: var(--accent-light); color: #0369a1; }
     .pill-holiday { background: var(--holiday-bg); color: #92400e; border: 1px solid var(--holiday-border); }
@@ -424,7 +381,6 @@
     }
     a.doc-link:hover { background: #dbeafe; }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -441,7 +397,7 @@
       background: #fff;
       border-radius: 16px;
       width: 100%;
-      max-width: 580px;
+      max-width: 600px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 24px;
@@ -469,25 +425,13 @@
       box-shadow: 0 8px 20px rgba(0,0,0,0.2);
     }
 
-    footer {
-      text-align: center;
-      padding: 20px 20px 20px 88px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    footer { text-align: center; padding: 20px 20px 20px 88px; font-size: 12px; color: var(--text-muted); }
 
     @media (max-width: 768px) {
       header { padding: 0 16px; }
       main { padding: 0 12px 90px; }
       footer { padding: 16px 16px 90px; }
-      .floating-left-dock {
-        top: auto;
-        bottom: 14px;
-        left: 50%;
-        transform: translateX(-50%);
-        flex-direction: row;
-        padding: 8px 12px;
-      }
+      .floating-left-dock { top: auto; bottom: 14px; left: 50%; transform: translateX(-50%); flex-direction: row; padding: 8px 12px; }
       .dock-btn::after { display: none; }
       .cal-cell { min-height: 78px; padding: 4px; }
       .badge-item { font-size: 9px; padding: 2px 4px; }
@@ -497,7 +441,6 @@
 </head>
 <body>
 
-<!-- Floating Vertical Left Dock (di area sisi kiri tengah) -->
 <nav class="floating-left-dock" aria-label="Navigasi Utama">
   <button class="dock-btn active" data-label="Kalender Humas" onclick="switchTab('kalender', this)">📅</button>
   <button class="dock-btn" data-label="Content Plan" onclick="switchTab('content', this)">📋</button>
@@ -521,34 +464,21 @@
 </header>
 
 <main>
-  <!-- Summary Stats -->
   <div class="stats-row">
     <div class="stat-box">
-      <div>
-        <h3>Total Agenda Konten</h3>
-        <p id="statTotal">0</p>
-      </div>
+      <div><h3>Total Agenda Konten</h3><p id="statTotal">0</p></div>
       <div class="stat-icon">📋</div>
     </div>
     <div class="stat-box">
-      <div>
-        <h3>Feed / Reels & Shorts</h3>
-        <p id="statFormat">0 / 0</p>
-      </div>
+      <div><h3>Feed / Reels & Shorts</h3><p id="statFormat">0 / 0</p></div>
       <div class="stat-icon" style="background:#e0f2fe;color:#0284c7;">🎬</div>
     </div>
     <div class="stat-box">
-      <div>
-        <h3>Selesai / Tayang</h3>
-        <p id="statDone">0</p>
-      </div>
+      <div><h3>Selesai / Tayang</h3><p id="statDone">0</p></div>
       <div class="stat-icon" style="background:#ecfdf5;color:#059669;">✓</div>
     </div>
     <div class="stat-box">
-      <div>
-        <h3>Ucapan Hari Besar</h3>
-        <p id="statHoliday">0</p>
-      </div>
+      <div><h3>Ucapan Hari Besar</h3><p id="statHoliday">0</p></div>
       <div class="stat-icon" style="background:#fffbeb;color:#d97706;">★</div>
     </div>
   </div>
@@ -612,8 +542,8 @@
               <th>Tanggal</th>
               <th>Format</th>
               <th>Pilar</th>
-              <th>Judul / Ide Konten</th>
-              <th>Status Pengerjaan</th>
+              <th>Judul / Tema Konten</th>
+              <th>Status Produksi</th>
               <th>Status Publikasi</th>
               <th>Materi</th>
               <th>Aksi</th>
@@ -646,9 +576,9 @@
             <tr>
               <th style="width:44px;text-align:center;">✓</th>
               <th>Tanggal</th>
-              <th>Nama Hari Besar / Peringatan</th>
-              <th>Keterangan / Konsep</th>
-              <th>Status Pengerjaan</th>
+              <th>Nama Hari Besar / Momentum</th>
+              <th>Kategori / Jenis</th>
+              <th>Status Desain</th>
               <th>Status Publikasi</th>
               <th>Aksi</th>
             </tr>
@@ -666,14 +596,14 @@
   Kalender Humas Kanwil ATR/BPN Jawa Tengah • Tersinkronisasi langsung dengan Google Sheets
 </footer>
 
-<!-- Modal Content Plan -->
+<!-- Modal Content Plan (12 kolom sesuai Sheets) -->
 <div class="modal-backdrop" id="contentModal">
   <div class="modal">
     <h2 id="contentModalTitle">Tambah Agenda Konten</h2>
     <input type="hidden" id="cRowIndex" />
     <div class="form-grid">
       <div class="form-group">
-        <label>ID Konten</label>
+        <label>ID</label>
         <input type="text" id="cId" placeholder="CP-053" />
       </div>
       <div class="form-group">
@@ -681,18 +611,26 @@
         <input type="date" id="cDate" />
       </div>
       <div class="form-group">
-        <label>Format Konten</label>
+        <label>Platform</label>
+        <input type="text" id="cPlatform" placeholder="Instagram & TikTok" />
+      </div>
+      <div class="form-group">
+        <label>Pilar Konten</label>
+        <input type="text" id="cPillar" placeholder="Edukasi / Kebijakan" />
+      </div>
+      <div class="form-group">
+        <label>Format</label>
         <select id="cFormat">
           <option value="Feed">Feed</option>
           <option value="Reels/Shorts">Reels/Shorts</option>
         </select>
       </div>
       <div class="form-group">
-        <label>Pilar / Kategori</label>
-        <input type="text" id="cPillar" placeholder="Edukasi PTSL, Layanan Digital, dll." />
+        <label>PIC</label>
+        <input type="text" id="cPic" placeholder="Nama PIC" />
       </div>
       <div class="form-group">
-        <label>Status Pengerjaan</label>
+        <label>Status Produksi</label>
         <select id="cWorkStatus">
           <option value="Belum Mulai">Belum Mulai</option>
           <option value="Drafting">Drafting</option>
@@ -711,12 +649,20 @@
         </select>
       </div>
       <div class="form-group full">
-        <label>Judul / Ide Konten</label>
-        <textarea id="cTitle" rows="3" placeholder="Tulis judul atau ringkasan ide konten..."></textarea>
+        <label>Judul / Tema Konten</label>
+        <textarea id="cTitle" rows="2" placeholder="Tulis judul atau tema konten..."></textarea>
+      </div>
+      <div class="form-group full">
+        <label>Konsep Feed / Video</label>
+        <textarea id="cConcept" rows="2" placeholder="Ringkasan konsep visual atau script..."></textarea>
       </div>
       <div class="form-group full">
         <label>Link Materi (otomatis ke tab Google Docs jika dikosongkan)</label>
         <input type="url" id="cLink" placeholder="https://docs.google.com/..." />
+      </div>
+      <div class="form-group full">
+        <label>Catatan</label>
+        <input type="text" id="cNote" placeholder="Catatan tambahan..." />
       </div>
     </div>
     <div class="modal-actions">
@@ -726,7 +672,7 @@
   </div>
 </div>
 
-<!-- Modal Hari Besar -->
+<!-- Modal Hari Besar (9 kolom sesuai Sheets) -->
 <div class="modal-backdrop" id="holidayModal">
   <div class="modal">
     <h2 id="holidayModalTitle">Tambah Ucapan Hari Besar</h2>
@@ -737,11 +683,30 @@
         <input type="date" id="hDate" />
       </div>
       <div class="form-group">
-        <label>Nama Hari Besar</label>
+        <label>Nama Hari Besar / Momentum</label>
         <input type="text" id="hName" placeholder="Contoh: Hari Lahir Pancasila" />
       </div>
       <div class="form-group">
-        <label>Status Pengerjaan</label>
+        <label>Kategori</label>
+        <input type="text" id="hCategory" placeholder="Nasional / Keagamaan / dll." />
+      </div>
+      <div class="form-group">
+        <label>Jenis Momentum</label>
+        <input type="text" id="hType" placeholder="Hari Besar / Peringatan" />
+      </div>
+      <div class="form-group">
+        <label>Perlu Publikasi Ucapan?</label>
+        <select id="hNeedPub">
+          <option value="Ya">Ya</option>
+          <option value="Tidak">Tidak</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>PIC</label>
+        <input type="text" id="hPic" placeholder="Nama PIC" />
+      </div>
+      <div class="form-group">
+        <label>Status Desain</label>
         <select id="hWorkStatus">
           <option value="Belum Mulai">Belum Mulai</option>
           <option value="Drafting">Drafting</option>
@@ -760,8 +725,8 @@
         </select>
       </div>
       <div class="form-group full">
-        <label>Keterangan / Konsep Ucapan</label>
-        <textarea id="hNote" rows="2" placeholder="Catatan visual / caption singkat..."></textarea>
+        <label>Catatan / Referensi</label>
+        <textarea id="hNote" rows="2" placeholder="Catatan visual / referensi..."></textarea>
       </div>
     </div>
     <div class="modal-actions">
@@ -792,7 +757,7 @@
   let rawContent = [];
   let rawHolidays = [];
   let currentYear = 2026;
-  let currentMonth = 11; // Desember 2026
+  let currentMonth = 11;
 
   const MONTH_NAMES = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
   const DAY_NAMES = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
@@ -818,18 +783,12 @@
     setTimeout(() => t.style.display = 'none', 2800);
   }
 
-  function pickVal(obj, keywords, fallback = '') {
-    const keys = Object.keys(obj);
-    for (const kw of keywords) {
-      const found = keys.find(k => k.toLowerCase().includes(kw.toLowerCase()));
-      if (found && obj[found] !== undefined && obj[found] !== null && obj[found] !== '') {
-        return obj[found];
-      }
-    }
+  function getExact(obj, exactName, fallback = '') {
+    const key = Object.keys(obj).find(k => k.trim().toLowerCase() === exactName.trim().toLowerCase());
+    if (key !== undefined && obj[key] !== undefined && obj[key] !== null) return obj[key];
     return fallback;
   }
 
-  // FIX: Deteksi jika kolom Status Publikasi di Sheets tidak sengaja terisi string tanggal ISO (misal "2026-12-22T17:00:00.000Z")
   function sanitizeStatus(val, fallback) {
     const s = String(val || '').trim();
     if (!s) return fallback;
@@ -861,8 +820,7 @@
   function getDocLink(dateStr, existingLink) {
     if (existingLink && String(existingLink).startsWith('http')) return existingLink;
     if (!dateStr) return DOC_TABS['2026-12'];
-    const ym = dateStr.slice(0, 7);
-    return DOC_TABS[ym] || DOC_TABS['2026-12'];
+    return DOC_TABS[dateStr.slice(0, 7)] || DOC_TABS['2026-12'];
   }
 
   function formatDisplayDate(dateStr) {
@@ -870,6 +828,77 @@
     const [y, m, d] = dateStr.split('-').map(Number);
     if (!y || !m || !d) return dateStr;
     return `${d} ${MONTH_NAMES[m - 1].slice(0,3)} ${y}`;
+  }
+
+  // Mapping 12 kolom PERSIS sesuai Content Plan di Sheets
+  function parseContentItem(r) {
+    const id = getExact(r, 'ID', '-');
+    const date = normalizeDate(getExact(r, 'Tanggal Publikasi', ''));
+    const platform = getExact(r, 'Platform', '');
+    const pillar = getExact(r, 'Pilar Konten', '-');
+    const title = getExact(r, 'Judul / Tema Konten', '-');
+    const format = getExact(r, 'Format', 'Feed');
+    const concept = getExact(r, 'Konsep Feed/ Video', '');
+    const linkRaw = getExact(r, 'Link Materi', '');
+    const workStatus = sanitizeStatus(getExact(r, 'Status Produksi', 'Belum Mulai'), 'Belum Mulai');
+    const pubStatus = sanitizeStatus(getExact(r, 'Status Publikasi', 'Terjadwal'), 'Terjadwal');
+    const pic = getExact(r, 'PIC', '');
+    const note = getExact(r, 'Catatan', '');
+    return {
+      _rowIndex: r._rowIndex,
+      id, date, platform, pillar, title, format, concept,
+      linkRaw, link: getDocLink(date, linkRaw),
+      workStatus, pubStatus, pic, note
+    };
+  }
+
+  function buildContentRow(item) {
+    return [
+      item.id,
+      dateForSheet(item.date),
+      item.platform || '',
+      item.pillar || '',
+      item.title || '',
+      item.format || '',
+      item.concept || '',
+      item.linkRaw || item.link || '',
+      item.workStatus,
+      item.pubStatus,
+      item.pic || '',
+      item.note || ''
+    ];
+  }
+
+  // Mapping 9 kolom PERSIS sesuai Ucapan Hari Besar di Sheets
+  function parseHolidayItem(r) {
+    const date = normalizeDate(getExact(r, 'Tanggal', ''));
+    const name = getExact(r, 'Nama Hari Besar / Momentum', '-');
+    const category = getExact(r, 'Kategori', '');
+    const type = getExact(r, 'Jenis Momentum', '');
+    const needPub = getExact(r, 'Perlu Publikasi Ucapan?', 'Ya');
+    const workStatus = sanitizeStatus(getExact(r, 'Status Desain', 'Belum Mulai'), 'Belum Mulai');
+    const pubStatus = sanitizeStatus(getExact(r, 'Status Publikasi', 'Terjadwal'), 'Terjadwal');
+    const pic = getExact(r, 'PIC', '');
+    const note = getExact(r, 'Catatan / Referensi', '');
+    return {
+      _rowIndex: r._rowIndex,
+      date, name, category, type, needPub,
+      workStatus, pubStatus, pic, note
+    };
+  }
+
+  function buildHolidayRow(item) {
+    return [
+      dateForSheet(item.date),
+      item.name || '',
+      item.category || '',
+      item.type || '',
+      item.needPub || 'Ya',
+      item.workStatus,
+      item.pubStatus,
+      item.pic || '',
+      item.note || ''
+    ];
   }
 
   async function loadAllData() {
@@ -890,40 +919,6 @@
       setSyncState('error', 'Gagal terhubung');
       showToast('Gagal memuat data: ' + err.message);
     }
-  }
-
-  function parseContentItem(r) {
-    const id = pickVal(r, ['id', 'kode'], '-');
-    // Prioritaskan kolom 'tanggal' tepat, hindari mengambil kolom 'status publikasi'
-    const rawDate = pickVal(r, ['tanggal publikasi', 'tanggal', 'date', 'jadwal'], '');
-    const date = normalizeDate(rawDate);
-    const format = pickVal(r, ['format', 'jenis', 'tipe'], 'Feed');
-    const pillar = pickVal(r, ['pilar', 'kategori', 'topik'], '-');
-    const title = pickVal(r, ['judul', 'ide', 'konten', 'tema'], '-');
-    const workRaw = pickVal(r, ['pengerjaan', 'progres', 'progress', 'produksi'], pickVal(r, ['status'], 'Belum Mulai'));
-    const pubRaw = pickVal(r, ['status publikasi', 'publikasi', 'tayang', 'publish'], 'Terjadwal');
-    const workStatus = sanitizeStatus(workRaw, 'Belum Mulai');
-    const pubStatus = sanitizeStatus(pubRaw, 'Terjadwal');
-    const linkRaw = pickVal(r, ['link', 'materi', 'brief'], '');
-    return {
-      _rowIndex: r._rowIndex,
-      id, date, format, pillar, title,
-      workStatus, pubStatus,
-      link: getDocLink(date, linkRaw)
-    };
-  }
-
-  function parseHolidayItem(r) {
-    const date = normalizeDate(pickVal(r, ['tanggal', 'date'], ''));
-    const name = pickVal(r, ['hari besar', 'nama', 'ucapan', 'peringatan', 'event'], '-');
-    const note = pickVal(r, ['keterangan', 'catatan', 'konsep', 'note'], '-');
-    const workStatus = sanitizeStatus(pickVal(r, ['pengerjaan', 'progres', 'progress', 'produksi'], 'Belum Mulai'), 'Belum Mulai');
-    const pubStatus = sanitizeStatus(pickVal(r, ['status publikasi', 'publikasi', 'tayang', 'publish'], 'Terjadwal'), 'Terjadwal');
-    return {
-      _rowIndex: r._rowIndex,
-      date, name, note,
-      workStatus, pubStatus
-    };
   }
 
   function isItemDone(c) {
@@ -1099,7 +1094,7 @@
         </td>
         <td style="white-space:nowrap;"><strong>${formatDisplayDate(h.date)}</strong></td>
         <td class="cell-title"><span class="pill pill-holiday">${escapeHtml(h.name)}</span></td>
-        <td>${escapeHtml(h.note)}</td>
+        <td>${escapeHtml(h.category || '-')} / ${escapeHtml(h.type || '-')}</td>
         <td>
           <select class="status-select ${workCls}" onchange="quickUpdateStatus('holiday', ${h._rowIndex}, 'work', this.value)">
             ${buildSelectOptions(WORK_OPTIONS, h.workStatus)}
@@ -1125,16 +1120,14 @@
       const item = parseContentItem(raw);
       item.workStatus = isChecked ? 'Selesai' : 'Drafting';
       item.pubStatus = isChecked ? 'Published' : 'Terjadwal';
-      const row = [item.id, dateForSheet(item.date), item.format, item.pillar, item.title, item.workStatus, item.pubStatus, item.link];
-      await sendPost({ action: 'update', sheet: 'Content Plan', rowIndex, row }, null, isChecked ? 'Ditandai selesai!' : 'Status dibuka kembali');
+      await sendPost({ action: 'update', sheet: 'Content Plan', rowIndex, row: buildContentRow(item) }, null, isChecked ? 'Ditandai selesai!' : 'Status dibuka kembali');
     } else {
       const raw = rawHolidays.find(r => r._rowIndex === rowIndex);
       if (!raw) return;
       const item = parseHolidayItem(raw);
       item.workStatus = isChecked ? 'Selesai' : 'Drafting';
       item.pubStatus = isChecked ? 'Published' : 'Terjadwal';
-      const row = [dateForSheet(item.date), item.name, item.note, item.workStatus, item.pubStatus];
-      await sendPost({ action: 'update', sheet: 'Ucapan Hari Besar', rowIndex, row }, null, isChecked ? 'Ditandai selesai!' : 'Status dibuka kembali');
+      await sendPost({ action: 'update', sheet: 'Ucapan Hari Besar', rowIndex, row: buildHolidayRow(item) }, null, isChecked ? 'Ditandai selesai!' : 'Status dibuka kembali');
     }
   }
 
@@ -1145,16 +1138,14 @@
       const item = parseContentItem(raw);
       if (type === 'work') item.workStatus = value;
       if (type === 'pub') item.pubStatus = value;
-      const row = [item.id, dateForSheet(item.date), item.format, item.pillar, item.title, item.workStatus, item.pubStatus, item.link];
-      await sendPost({ action: 'update', sheet: 'Content Plan', rowIndex, row }, null, 'Status diperbarui!');
+      await sendPost({ action: 'update', sheet: 'Content Plan', rowIndex, row: buildContentRow(item) }, null, 'Status diperbarui!');
     } else {
       const raw = rawHolidays.find(r => r._rowIndex === rowIndex);
       if (!raw) return;
       const item = parseHolidayItem(raw);
       if (type === 'work') item.workStatus = value;
       if (type === 'pub') item.pubStatus = value;
-      const row = [dateForSheet(item.date), item.name, item.note, item.workStatus, item.pubStatus];
-      await sendPost({ action: 'update', sheet: 'Ucapan Hari Besar', rowIndex, row }, null, 'Status hari besar diperbarui!');
+      await sendPost({ action: 'update', sheet: 'Ucapan Hari Besar', rowIndex, row: buildHolidayRow(item) }, null, 'Status hari besar diperbarui!');
     }
   }
 
@@ -1163,12 +1154,16 @@
     document.getElementById('cRowIndex').value = item ? item._rowIndex : '';
     document.getElementById('cId').value = item ? item.id : `CP-${String(rawContent.length + 1).padStart(3, '0')}`;
     document.getElementById('cDate').value = item ? item.date : '';
-    document.getElementById('cFormat').value = item ? item.format : 'Feed';
+    document.getElementById('cPlatform').value = item ? item.platform : 'Instagram & TikTok';
     document.getElementById('cPillar').value = item ? item.pillar : '';
+    document.getElementById('cFormat').value = item ? item.format : 'Feed';
+    document.getElementById('cPic').value = item ? item.pic : '';
     document.getElementById('cWorkStatus').value = item ? item.workStatus : 'Belum Mulai';
     document.getElementById('cPubStatus').value = item ? item.pubStatus : 'Terjadwal';
     document.getElementById('cTitle').value = item ? item.title : '';
-    document.getElementById('cLink').value = item ? item.link : '';
+    document.getElementById('cConcept').value = item ? item.concept : '';
+    document.getElementById('cLink').value = item ? item.linkRaw : '';
+    document.getElementById('cNote').value = item ? item.note : '';
     document.getElementById('contentModal').classList.add('open');
   }
 
@@ -1177,33 +1172,41 @@
     document.getElementById('hRowIndex').value = item ? item._rowIndex : '';
     document.getElementById('hDate').value = item ? item.date : '';
     document.getElementById('hName').value = item ? item.name : '';
+    document.getElementById('hCategory').value = item ? item.category : '';
+    document.getElementById('hType').value = item ? item.type : '';
+    document.getElementById('hNeedPub').value = item ? item.needPub : 'Ya';
+    document.getElementById('hPic').value = item ? item.pic : '';
     document.getElementById('hWorkStatus').value = item ? item.workStatus : 'Belum Mulai';
     document.getElementById('hPubStatus').value = item ? item.pubStatus : 'Terjadwal';
     document.getElementById('hNote').value = item ? item.note : '';
     document.getElementById('holidayModal').classList.add('open');
   }
 
-  function closeModal(id) {
-    document.getElementById(id).classList.remove('open');
-  }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
   async function saveContent() {
     const rowIndex = document.getElementById('cRowIndex').value;
-    const id = document.getElementById('cId').value.trim();
-    const date = dateForSheet(document.getElementById('cDate').value);
-    const format = document.getElementById('cFormat').value;
-    const pillar = document.getElementById('cPillar').value.trim();
-    const workStatus = document.getElementById('cWorkStatus').value;
-    const pubStatus = document.getElementById('cPubStatus').value;
-    const title = document.getElementById('cTitle').value.trim();
-    const link = getDocLink(date, document.getElementById('cLink').value.trim());
+    const item = {
+      id: document.getElementById('cId').value.trim(),
+      date: document.getElementById('cDate').value,
+      platform: document.getElementById('cPlatform').value.trim(),
+      pillar: document.getElementById('cPillar').value.trim(),
+      title: document.getElementById('cTitle').value.trim(),
+      format: document.getElementById('cFormat').value,
+      concept: document.getElementById('cConcept').value.trim(),
+      linkRaw: document.getElementById('cLink').value.trim() || getDocLink(document.getElementById('cDate').value, ''),
+      workStatus: document.getElementById('cWorkStatus').value,
+      pubStatus: document.getElementById('cPubStatus').value,
+      pic: document.getElementById('cPic').value.trim(),
+      note: document.getElementById('cNote').value.trim()
+    };
 
-    if (!date || !title) {
-      alert('Tanggal dan Judul Konten wajib diisi.');
+    if (!item.date || !item.title) {
+      alert('Tanggal Publikasi dan Judul / Tema Konten wajib diisi.');
       return;
     }
 
-    const row = [id, date, format, pillar, title, workStatus, pubStatus, link];
+    const row = buildContentRow(item);
     const payload = rowIndex
       ? { action: 'update', sheet: 'Content Plan', rowIndex: Number(rowIndex), row }
       : { action: 'add', sheet: 'Content Plan', row };
@@ -1213,18 +1216,24 @@
 
   async function saveHoliday() {
     const rowIndex = document.getElementById('hRowIndex').value;
-    const date = dateForSheet(document.getElementById('hDate').value);
-    const name = document.getElementById('hName').value.trim();
-    const workStatus = document.getElementById('hWorkStatus').value;
-    const pubStatus = document.getElementById('hPubStatus').value;
-    const note = document.getElementById('hNote').value.trim();
+    const item = {
+      date: document.getElementById('hDate').value,
+      name: document.getElementById('hName').value.trim(),
+      category: document.getElementById('hCategory').value.trim(),
+      type: document.getElementById('hType').value.trim(),
+      needPub: document.getElementById('hNeedPub').value,
+      workStatus: document.getElementById('hWorkStatus').value,
+      pubStatus: document.getElementById('hPubStatus').value,
+      pic: document.getElementById('hPic').value.trim(),
+      note: document.getElementById('hNote').value.trim()
+    };
 
-    if (!date || !name) {
-      alert('Tanggal dan Nama Hari Besar wajib diisi.');
+    if (!item.date || !item.name) {
+      alert('Tanggal dan Nama Hari Besar / Momentum wajib diisi.');
       return;
     }
 
-    const row = [date, name, note, workStatus, pubStatus];
+    const row = buildHolidayRow(item);
     const payload = rowIndex
       ? { action: 'update', sheet: 'Ucapan Hari Besar', rowIndex: Number(rowIndex), row }
       : { action: 'add', sheet: 'Ucapan Hari Besar', row };
