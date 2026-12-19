@@ -348,8 +348,6 @@
     tbody tr.row-done td { opacity: 0.68; }
     tbody tr.row-done .cell-title { text-decoration: line-through; }
 
-    .check-done { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
-
     .status-select {
       padding: 5px 8px;
       font-size: 12px;
@@ -537,7 +535,6 @@
         <table>
           <thead>
             <tr>
-              <th style="width:44px;text-align:center;">✓</th>
               <th>ID</th>
               <th>Tanggal</th>
               <th>Format</th>
@@ -550,7 +547,7 @@
             </tr>
           </thead>
           <tbody id="contentTableBody">
-            <tr><td colspan="10" style="text-align:center;color:#64748b;">Memuat data dari Google Sheets...</td></tr>
+            <tr><td colspan="9" style="text-align:center;color:#64748b;">Memuat data dari Google Sheets...</td></tr>
           </tbody>
         </table>
       </div>
@@ -574,17 +571,16 @@
         <table>
           <thead>
             <tr>
-              <th style="width:44px;text-align:center;">✓</th>
               <th>Tanggal</th>
               <th>Nama Hari Besar / Momentum</th>
               <th>Kategori / Jenis</th>
-              <th>Status Desain</th>
+              <th>Status Produksi</th>
               <th>Status Publikasi</th>
               <th>Aksi</th>
             </tr>
           </thead>
           <tbody id="holidayTableBody">
-            <tr><td colspan="7" style="text-align:center;color:#64748b;">Memuat data hari besar...</td></tr>
+            <tr><td colspan="6" style="text-align:center;color:#64748b;">Memuat data hari besar...</td></tr>
           </tbody>
         </table>
       </div>
@@ -633,15 +629,14 @@
         <label>Status Produksi</label>
         <select id="cWorkStatus">
           <option value="Belum Mulai">Belum Mulai</option>
-          <option value="Drafting">Drafting</option>
-          <option value="Desain / Edit">Desain / Edit</option>
-          <option value="Review">Review</option>
+          <option value="Dalam Proses">Dalam Proses</option>
+          <option value="Siap Review">Siap Review</option>
           <option value="Selesai">Selesai</option>
         </select>
       </div>
       <div class="form-group">
         <label>Status Publikasi</label>
-        <select id="cPubStatus">
+        <select id="cPubStatus" onchange="if(this.value==='Published') document.getElementById('cWorkStatus').value='Selesai'">
           <option value="Terjadwal">Terjadwal</option>
           <option value="Siap Tayang">Siap Tayang</option>
           <option value="Published">Published</option>
@@ -706,18 +701,17 @@
         <input type="text" id="hPic" placeholder="Nama PIC" />
       </div>
       <div class="form-group">
-        <label>Status Desain</label>
+        <label>Status Produksi</label>
         <select id="hWorkStatus">
           <option value="Belum Mulai">Belum Mulai</option>
-          <option value="Drafting">Drafting</option>
-          <option value="Desain / Edit">Desain / Edit</option>
-          <option value="Review">Review</option>
+          <option value="Dalam Proses">Dalam Proses</option>
+          <option value="Siap Review">Siap Review</option>
           <option value="Selesai">Selesai</option>
         </select>
       </div>
       <div class="form-group">
         <label>Status Publikasi</label>
-        <select id="hPubStatus">
+        <select id="hPubStatus" onchange="if(this.value==='Published') document.getElementById('hWorkStatus').value='Selesai'">
           <option value="Terjadwal">Terjadwal</option>
           <option value="Siap Tayang">Siap Tayang</option>
           <option value="Published">Published</option>
@@ -739,7 +733,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  const API_URL = "https://script.google.com/macros/s/AKfycbw27vptksaEsbIxPWYnGSBMFNhF65pC9YAu5FBLR0L81exKge65YyQVJPxyj08diAuwzQ/exec";
+  const API_URL = "https://script.google.com/macros/s/AKfycbzYNC_kaSmYYAZ8SkJqIs0s8Rl9tGNvPotpQmSnQmya_JiduDId7NhPQ3BzsbmMVPpwEQ/exec";
 
   const DOC_TABS = {
     '2026-12': 'https://docs.google.com/document/d/1nV7AuopMbsd09Sz-qDcYC04BCQ-C5KPwWxU3DDOnZrA/edit?tab=t.0',
@@ -751,7 +745,7 @@
     '2027-06': 'https://docs.google.com/document/d/1nV7AuopMbsd09Sz-qDcYC04BCQ-C5KPwWxU3DDOnZrA/edit?tab=t.yg3dich3fhds'
   };
 
-  const WORK_OPTIONS = ['Belum Mulai', 'Drafting', 'Desain / Edit', 'Review', 'Selesai'];
+  const WORK_OPTIONS = ['Belum Mulai', 'Dalam Proses', 'Siap Review', 'Selesai'];
   const PUB_OPTIONS = ['Terjadwal', 'Siap Tayang', 'Published', 'Ditunda'];
 
   let rawContent = [];
@@ -876,7 +870,7 @@
     const category = getExact(r, 'Kategori', '');
     const type = getExact(r, 'Jenis Momentum', '');
     const needPub = getExact(r, 'Perlu Publikasi Ucapan?', 'Ya');
-    const workStatus = sanitizeStatus(getExact(r, 'Status Desain', 'Belum Mulai'), 'Belum Mulai');
+    const workStatus = sanitizeStatus(getExact(r, 'Status Produksi', 'Belum Mulai'), 'Belum Mulai');
     const pubStatus = sanitizeStatus(getExact(r, 'Status Publikasi', 'Terjadwal'), 'Terjadwal');
     const pic = getExact(r, 'PIC', '');
     const note = getExact(r, 'Catatan / Referensi', '');
@@ -1036,7 +1030,7 @@
 
     const tbody = document.getElementById('contentTableBody');
     if (!filtered.length) {
-      tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#64748b;">Tidak ada agenda yang sesuai filter.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#64748b;">Tidak ada agenda yang sesuai filter.</td></tr>';
       return;
     }
 
@@ -1047,9 +1041,6 @@
       const pubCls = c.pubStatus.toLowerCase() === 'published' ? 'is-done' : (c.pubStatus.toLowerCase() === 'siap tayang' ? 'is-progress' : '');
 
       return `<tr class="${done ? 'row-done' : ''}">
-        <td style="text-align:center;">
-          <input type="checkbox" class="check-done" ${done ? 'checked' : ''} title="Tandai Selesai & Published" onchange="quickToggleDone('content', ${c._rowIndex}, this.checked)" />
-        </td>
         <td><strong>${escapeHtml(c.id)}</strong></td>
         <td style="white-space:nowrap;">${formatDisplayDate(c.date)}</td>
         <td><span class="pill ${isReels ? 'pill-reels' : 'pill-feed'}">${escapeHtml(c.format)}</span></td>
@@ -1079,7 +1070,7 @@
     const tbody = document.getElementById('holidayTableBody');
 
     if (!holidays.length) {
-      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#64748b;">Belum ada data hari besar.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;">Belum ada data hari besar.</td></tr>';
       return;
     }
 
@@ -1089,9 +1080,6 @@
       const pubCls = h.pubStatus.toLowerCase() === 'published' ? 'is-done' : (h.pubStatus.toLowerCase() === 'siap tayang' ? 'is-progress' : '');
 
       return `<tr class="${done ? 'row-done' : ''}">
-        <td style="text-align:center;">
-          <input type="checkbox" class="check-done" ${done ? 'checked' : ''} title="Tandai Selesai & Published" onchange="quickToggleDone('holiday', ${h._rowIndex}, this.checked)" />
-        </td>
         <td style="white-space:nowrap;"><strong>${formatDisplayDate(h.date)}</strong></td>
         <td class="cell-title"><span class="pill pill-holiday">${escapeHtml(h.name)}</span></td>
         <td>${escapeHtml(h.category || '-')} / ${escapeHtml(h.type || '-')}</td>
@@ -1113,39 +1101,35 @@
     }).join('');
   }
 
-  async function quickToggleDone(kind, rowIndex, isChecked) {
-    if (kind === 'content') {
-      const raw = rawContent.find(r => r._rowIndex === rowIndex);
-      if (!raw) return;
-      const item = parseContentItem(raw);
-      item.workStatus = isChecked ? 'Selesai' : 'Drafting';
-      item.pubStatus = isChecked ? 'Published' : 'Terjadwal';
-      await sendPost({ action: 'update', sheet: 'Content Plan', rowIndex, row: buildContentRow(item) }, null, isChecked ? 'Ditandai selesai!' : 'Status dibuka kembali');
-    } else {
-      const raw = rawHolidays.find(r => r._rowIndex === rowIndex);
-      if (!raw) return;
-      const item = parseHolidayItem(raw);
-      item.workStatus = isChecked ? 'Selesai' : 'Drafting';
-      item.pubStatus = isChecked ? 'Published' : 'Terjadwal';
-      await sendPost({ action: 'update', sheet: 'Ucapan Hari Besar', rowIndex, row: buildHolidayRow(item) }, null, isChecked ? 'Ditandai selesai!' : 'Status dibuka kembali');
-    }
-  }
-
   async function quickUpdateStatus(kind, rowIndex, type, value) {
     if (kind === 'content') {
       const raw = rawContent.find(r => r._rowIndex === rowIndex);
       if (!raw) return;
       const item = parseContentItem(raw);
       if (type === 'work') item.workStatus = value;
-      if (type === 'pub') item.pubStatus = value;
-      await sendPost({ action: 'update', sheet: 'Content Plan', rowIndex, row: buildContentRow(item) }, null, 'Status diperbarui!');
+      if (type === 'pub') {
+        item.pubStatus = value;
+        if (String(value).toLowerCase() === 'published') item.workStatus = 'Selesai';
+      }
+      await sendPost(
+        { action: 'update', sheet: 'Content Plan', rowIndex, row: buildContentRow(item) },
+        null,
+        type === 'pub' && value === 'Published' ? 'Published! Status Produksi otomatis Selesai' : 'Status diperbarui!'
+      );
     } else {
       const raw = rawHolidays.find(r => r._rowIndex === rowIndex);
       if (!raw) return;
       const item = parseHolidayItem(raw);
       if (type === 'work') item.workStatus = value;
-      if (type === 'pub') item.pubStatus = value;
-      await sendPost({ action: 'update', sheet: 'Ucapan Hari Besar', rowIndex, row: buildHolidayRow(item) }, null, 'Status hari besar diperbarui!');
+      if (type === 'pub') {
+        item.pubStatus = value;
+        if (String(value).toLowerCase() === 'published') item.workStatus = 'Selesai';
+      }
+      await sendPost(
+        { action: 'update', sheet: 'Ucapan Hari Besar', rowIndex, row: buildHolidayRow(item) },
+        null,
+        type === 'pub' && value === 'Published' ? 'Published! Status Produksi otomatis Selesai' : 'Status hari besar diperbarui!'
+      );
     }
   }
 
@@ -1158,8 +1142,8 @@
     document.getElementById('cPillar').value = item ? item.pillar : '';
     document.getElementById('cFormat').value = item ? item.format : 'Feed';
     document.getElementById('cPic').value = item ? item.pic : '';
-    document.getElementById('cWorkStatus').value = item ? item.workStatus : 'Belum Mulai';
-    document.getElementById('cPubStatus').value = item ? item.pubStatus : 'Terjadwal';
+    document.getElementById('cWorkStatus').value = item && WORK_OPTIONS.includes(item.workStatus) ? item.workStatus : 'Belum Mulai';
+    document.getElementById('cPubStatus').value = item && PUB_OPTIONS.includes(item.pubStatus) ? item.pubStatus : 'Terjadwal';
     document.getElementById('cTitle').value = item ? item.title : '';
     document.getElementById('cConcept').value = item ? item.concept : '';
     document.getElementById('cLink').value = item ? item.linkRaw : '';
@@ -1176,8 +1160,8 @@
     document.getElementById('hType').value = item ? item.type : '';
     document.getElementById('hNeedPub').value = item ? item.needPub : 'Ya';
     document.getElementById('hPic').value = item ? item.pic : '';
-    document.getElementById('hWorkStatus').value = item ? item.workStatus : 'Belum Mulai';
-    document.getElementById('hPubStatus').value = item ? item.pubStatus : 'Terjadwal';
+    document.getElementById('hWorkStatus').value = item && WORK_OPTIONS.includes(item.workStatus) ? item.workStatus : 'Belum Mulai';
+    document.getElementById('hPubStatus').value = item && PUB_OPTIONS.includes(item.pubStatus) ? item.pubStatus : 'Terjadwal';
     document.getElementById('hNote').value = item ? item.note : '';
     document.getElementById('holidayModal').classList.add('open');
   }
@@ -1186,6 +1170,8 @@
 
   async function saveContent() {
     const rowIndex = document.getElementById('cRowIndex').value;
+    const pubStatus = document.getElementById('cPubStatus').value;
+    const workStatus = pubStatus === 'Published' ? 'Selesai' : document.getElementById('cWorkStatus').value;
     const item = {
       id: document.getElementById('cId').value.trim(),
       date: document.getElementById('cDate').value,
@@ -1195,8 +1181,8 @@
       format: document.getElementById('cFormat').value,
       concept: document.getElementById('cConcept').value.trim(),
       linkRaw: document.getElementById('cLink').value.trim() || getDocLink(document.getElementById('cDate').value, ''),
-      workStatus: document.getElementById('cWorkStatus').value,
-      pubStatus: document.getElementById('cPubStatus').value,
+      workStatus,
+      pubStatus,
       pic: document.getElementById('cPic').value.trim(),
       note: document.getElementById('cNote').value.trim()
     };
@@ -1216,14 +1202,16 @@
 
   async function saveHoliday() {
     const rowIndex = document.getElementById('hRowIndex').value;
+    const pubStatus = document.getElementById('hPubStatus').value;
+    const workStatus = pubStatus === 'Published' ? 'Selesai' : document.getElementById('hWorkStatus').value;
     const item = {
       date: document.getElementById('hDate').value,
       name: document.getElementById('hName').value.trim(),
       category: document.getElementById('hCategory').value.trim(),
       type: document.getElementById('hType').value.trim(),
       needPub: document.getElementById('hNeedPub').value,
-      workStatus: document.getElementById('hWorkStatus').value,
-      pubStatus: document.getElementById('hPubStatus').value,
+      workStatus,
+      pubStatus,
       pic: document.getElementById('hPic').value.trim(),
       note: document.getElementById('hNote').value.trim()
     };
