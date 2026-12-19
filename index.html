@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff' stroke='%231d4ed8' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-weight='900' font-size='22' fill='%231d4ed8'%3EBPN%3C/text%3E%3C/svg%3E" />
-  <title>Kalender Humas Kanwil ATR/BPN Jawa Tengah</title>
+  <title>Kalender Humas Kanwil ATR/BPN Jawa Tengah (Des 2026 – Jun 2027)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -309,7 +309,7 @@
       box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
     }
 
-    .cal-header-month { font-size: 18px; font-weight: 800; color: var(--text); min-width: 170px; text-align: center; }
+    .cal-header-month { font-size: 24px; font-weight: 800; color: var(--text); min-width: 210px; text-align: center; letter-spacing: -0.02em; }
     .cal-legend { display: flex; gap: 12px; font-size: 11.5px; font-weight: 500; color: var(--text-secondary); flex-wrap: wrap; }
     .legend-item { display: flex; align-items: center; gap: 5px; }
     .swatch { width: 9px; height: 9px; border-radius: 50%; }
@@ -392,6 +392,10 @@
     tbody tr:hover td { background: #f8fafc; }
     tbody tr.row-done td { opacity: 0.68; }
     tbody tr.row-done .cell-title { text-decoration: line-through; }
+    tbody tr.row-progress td { background: #e0f2fe; }
+    tbody tr.row-progress:hover td { background: #bae6fd; }
+    tbody tr.row-review td { background: #ffedd5; }
+    tbody tr.row-review:hover td { background: #fed7aa; }
 
     .status-select {
       padding: 5px 8px;
@@ -519,7 +523,7 @@
 
       .card { padding: 12px; border-radius: 12px; }
       .toolbar { gap: 8px; margin-bottom: 10px; }
-      .cal-header-month { font-size: 15px; min-width: 120px; }
+      .cal-header-month { font-size: 18px; min-width: 145px; }
       .cal-legend { font-size: 10px; gap: 8px; }
       .cal-cell { min-height: 68px; padding: 3px; }
       .cal-date-num { font-size: 10.5px; }
@@ -1148,10 +1152,12 @@
     tbody.innerHTML = filtered.map(c => {
       const isReels = String(c.format).toLowerCase().includes('reel') || String(c.format).toLowerCase().includes('short');
       const done = isItemDone(c);
-      const workCls = c.workStatus.toLowerCase() === 'selesai' ? 'is-done' : (c.workStatus.toLowerCase() !== 'belum mulai' ? 'is-progress' : '');
+      const workLower = String(c.workStatus).toLowerCase();
+      const rowCls = done ? 'row-done' : (workLower === 'dalam proses' ? 'row-progress' : (workLower === 'siap review' ? 'row-review' : ''));
+      const workCls = workLower === 'selesai' ? 'is-done' : (workLower !== 'belum mulai' ? 'is-progress' : '');
       const pubCls = c.pubStatus.toLowerCase() === 'published' ? 'is-done' : (c.pubStatus.toLowerCase() === 'siap tayang' ? 'is-progress' : '');
 
-      return `<tr class="${done ? 'row-done' : ''}">
+      return `<tr class="${rowCls}">
         <td><strong>${escapeHtml(c.id)}</strong></td>
         <td style="white-space:nowrap;">${formatDisplayDate(c.date)}</td>
         <td><span class="pill ${isReels ? 'pill-reels' : 'pill-feed'}">${escapeHtml(c.format)}</span></td>
@@ -1187,10 +1193,12 @@
 
     tbody.innerHTML = holidays.map(h => {
       const done = isItemDone(h);
-      const workCls = h.workStatus.toLowerCase() === 'selesai' ? 'is-done' : (h.workStatus.toLowerCase() !== 'belum mulai' ? 'is-progress' : '');
+      const workLower = String(h.workStatus).toLowerCase();
+      const rowCls = done ? 'row-done' : (workLower === 'dalam proses' ? 'row-progress' : (workLower === 'siap review' ? 'row-review' : ''));
+      const workCls = workLower === 'selesai' ? 'is-done' : (workLower !== 'belum mulai' ? 'is-progress' : '');
       const pubCls = h.pubStatus.toLowerCase() === 'published' ? 'is-done' : (h.pubStatus.toLowerCase() === 'siap tayang' ? 'is-progress' : '');
 
-      return `<tr class="${done ? 'row-done' : ''}">
+      return `<tr class="${rowCls}">
         <td style="white-space:nowrap;"><strong>${formatDisplayDate(h.date)}</strong></td>
         <td class="cell-title"><span class="pill pill-holiday">${escapeHtml(h.name)}</span></td>
         <td>${escapeHtml(h.category || '-')} / ${escapeHtml(h.type || '-')}</td>
