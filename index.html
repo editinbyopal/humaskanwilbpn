@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff' stroke='%231d4ed8' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-weight='900' font-size='22' fill='%231d4ed8'%3EBPN%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6fec'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-weight='900' font-size='22' fill='%23ffffff'%3EBPN%3C/text%3E%3C/svg%3E" />
   <title>Kalender Humas Kanwil ATR/BPN Jawa Tengah (Des 2026 – Jun 2027)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,8 +80,8 @@
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      background: #ffffff;
-      color: #1d4ed8;
+      background: #2f6fec;
+      color: #ffffff;
       display: grid;
       place-items: center;
       font-weight: 800;
@@ -602,94 +602,140 @@
       .form-grid { grid-template-columns: 1fr; }
     }
 
-    /* DARK MODE */
+    /* DARK MODE — GAYA DIGIPANEL (CHARCOAL NEUTRAL & CLEAN) */
     body.dark-mode {
-      --bg: #0b1120;
-      --surface: #111827;
-      --text: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --border: #1e293b;
-      --primary-light: #1e293b;
-      --primary-border: #334155;
-      --accent-light: #0c4a6e;
-      --holiday-bg: #451a03;
-      --holiday-border: #78350f;
-      --success-bg: #064e3b;
-      --danger-bg: #450a0a;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-      --shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
-      --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.6);
+      --bg: #1e2124;
+      --surface: #25282c;
+      --text: #f3f4f6;
+      --text-secondary: #c4c9d0;
+      --text-muted: #8b929a;
+      --border: #2f3338;
+      --primary-light: #2b323b;
+      --primary-border: #3b4450;
+      --accent-light: #1e3242;
+      --holiday-bg: #36291a;
+      --holiday-border: #523b20;
+      --success-bg: #1b3228;
+      --danger-bg: #3b1f22;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-float: 0 10px 28px rgba(0, 0, 0, 0.45);
       background: var(--bg);
-      background-image:
-        radial-gradient(at 0% 0%, rgba(29, 78, 216, 0.14) 0px, transparent 45%),
-        radial-gradient(at 100% 0%, rgba(2, 132, 199, 0.10) 0px, transparent 40%);
+      background-image: none;
       color: var(--text);
     }
     body.dark-mode header {
-      background: linear-gradient(135deg, #0f172a, #1e3a8a);
-      border-bottom-color: rgba(255, 255, 255, 0.08);
+      background: #17191c;
+      border-bottom: 1px solid #2b2f34;
+      box-shadow: none;
     }
     body.dark-mode .floating-left-dock {
-      background: rgba(17, 24, 39, 0.9);
-      border-color: var(--border);
+      background: #17191c;
+      border-color: #2b2f34;
+      box-shadow: var(--shadow-float);
     }
-    body.dark-mode .dock-btn:hover { background: #1e293b; color: #f8fafc; }
-    body.dark-mode .dock-btn::after { background: #1e293b; color: #f8fafc; }
+    body.dark-mode .dock-btn { color: #9ca3af; }
+    body.dark-mode .dock-btn:hover { background: #26292e; color: #f3f4f6; }
+    body.dark-mode .dock-btn.active {
+      background: #2f6fec;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(47, 111, 236, 0.35);
+    }
+    body.dark-mode .dock-btn::after { background: #2f3338; color: #f3f4f6; }
+    body.dark-mode .card {
+      background: #25282c;
+      border-color: #2f3338;
+      box-shadow: var(--shadow-sm);
+    }
+    body.dark-mode .stat-card {
+      background: #25282c;
+      border-color: #2f3338;
+      box-shadow: var(--shadow-sm);
+    }
+    body.dark-mode .stat-icon {
+      background: #2d3238;
+      border-radius: 50%;
+    }
     body.dark-mode button.btn {
-      background: #1e293b;
+      background: #2c3035;
       color: var(--text);
-      border-color: #334155;
+      border-color: #3a3f45;
     }
-    body.dark-mode button.btn:hover { background: #334155; }
+    body.dark-mode button.btn:hover { background: #353940; border-color: #464c54; }
     body.dark-mode button.btn-primary {
-      background: var(--primary);
+      background: #2f6fec;
       color: #fff;
-      border-color: var(--primary);
+      border-color: #2f6fec;
+      box-shadow: none;
     }
-    body.dark-mode button.btn-primary:hover { background: var(--primary-hover); }
+    body.dark-mode button.btn-primary:hover { background: #255fd1; }
     body.dark-mode button.btn-danger {
-      background: #1e293b;
+      background: #2c3035;
       color: #f87171;
-      border-color: #7f1d1d;
+      border-color: #5c2a2e;
     }
-    body.dark-mode button.btn-danger:hover { background: #450a0a; }
+    body.dark-mode button.btn-danger:hover { background: #3b1f22; }
     body.dark-mode input,
     body.dark-mode select,
     body.dark-mode textarea {
-      background: #0f172a;
+      background: #1b1d20;
       color: var(--text);
-      border-color: #334155;
+      border-color: #34383e;
     }
-    body.dark-mode .cal-day-name { background: #1e293b; color: var(--text-secondary); }
-    body.dark-mode .cal-cell { background: #111827; }
-    body.dark-mode .cal-cell:hover { background: #1e293b; }
-    body.dark-mode .cal-cell.outside { background: #0f172a; opacity: 0.45; }
-    body.dark-mode .cal-cell.today { background: #172554; }
-    body.dark-mode .badge-feed { background: #172554; color: #93c5fd; border-left-color: #3b82f6; }
-    body.dark-mode .badge-reels { background: #082f49; color: #7dd3fc; border-left-color: #0ea5e9; }
-    body.dark-mode .badge-holiday { background: #451a03; color: #fcd34d; border-left-color: #f59e0b; }
-    body.dark-mode th { background: #1e293b; color: var(--text-secondary); }
-    body.dark-mode td { border-bottom-color: #1e293b; }
-    body.dark-mode tbody tr:hover td { background: #1e293b; }
-    body.dark-mode tbody tr.row-progress td { background: #0c4a6e; }
-    body.dark-mode tbody tr.row-progress:hover td { background: #075985; }
-    body.dark-mode tbody tr.row-review td { background: #431407; }
-    body.dark-mode tbody tr.row-review:hover td { background: #7c2d12; }
-    body.dark-mode .status-select { background: #0f172a; color: var(--text); border-color: #334155; }
+    body.dark-mode input:focus,
+    body.dark-mode select:focus,
+    body.dark-mode textarea:focus {
+      border-color: #2f6fec;
+      box-shadow: 0 0 0 3px rgba(47, 111, 236, 0.2);
+    }
+    body.dark-mode .cal-grid { border-color: #2f3338; }
+    body.dark-mode .cal-day-name {
+      background: #1e2124;
+      color: #9ca3af;
+      border-color: #2f3338;
+    }
+    body.dark-mode .cal-cell {
+      background: #25282c;
+      border-color: #2f3338;
+    }
+    body.dark-mode .cal-cell:hover { background: #2c3035; }
+    body.dark-mode .cal-cell.outside { background: #1e2124; opacity: 0.48; }
+    body.dark-mode .cal-cell.today {
+      background: #242f42;
+      box-shadow: inset 0 0 0 1.5px #2f6fec;
+    }
+    body.dark-mode .badge-feed { background: #233044; color: #93c5fd; border-left-color: #3b82f6; }
+    body.dark-mode .badge-reels { background: #1d313d; color: #7dd3fc; border-left-color: #38bdf8; }
+    body.dark-mode .badge-holiday { background: #36291a; color: #fbbf24; border-left-color: #f59e0b; }
+    body.dark-mode .table-wrap { border-color: #2f3338; }
+    body.dark-mode th {
+      background: #1e2124;
+      color: #9ca3af;
+      border-bottom-color: #2f3338;
+    }
+    body.dark-mode td { border-bottom-color: #2f3338; }
+    body.dark-mode tbody tr:hover td { background: #2c3035; }
+    body.dark-mode tbody tr.row-progress td { background: #212e3f; }
+    body.dark-mode tbody tr.row-progress:hover td { background: #27374c; }
+    body.dark-mode tbody tr.row-review td { background: #36271d; }
+    body.dark-mode tbody tr.row-review:hover td { background: #423023; }
+    body.dark-mode .status-select {
+      background: #1b1d20;
+      color: var(--text);
+      border-color: #34383e;
+    }
     body.dark-mode .status-select.is-done,
-    body.dark-mode .status-badge.is-done { background: #064e3b; color: #6ee7b7; border-color: #065f46; }
+    body.dark-mode .status-badge.is-done { background: #1b3228; color: #6ee7b7; border-color: #264d3b; }
     body.dark-mode .status-select.is-progress,
-    body.dark-mode .status-badge.is-progress { background: #1e3a8a; color: #93c5fd; border-color: #1d4ed8; }
-    body.dark-mode .status-badge { background: #1e293b; color: var(--text-secondary); border-color: #334155; }
-    body.dark-mode .pill-feed { background: #172554; color: #93c5fd; }
-    body.dark-mode .pill-reels { background: #082f49; color: #7dd3fc; }
-    body.dark-mode .pill-holiday { background: #451a03; color: #fcd34d; border-color: #78350f; }
-    body.dark-mode a.doc-link { background: #1e3a8a; color: #93c5fd; }
-    body.dark-mode a.doc-link:hover { background: #1d4ed8; color: #fff; }
-    body.dark-mode .modal { background: #111827; color: var(--text); border: 1px solid #334155; }
-    body.dark-mode .stat-icon { background: #1e293b; }
-    body.dark-mode .toast { background: #f8fafc; color: #0f172a; }
+    body.dark-mode .status-badge.is-progress { background: #233044; color: #93c5fd; border-color: #324766; }
+    body.dark-mode .status-badge { background: #2c3035; color: var(--text-secondary); border-color: #3a3f45; }
+    body.dark-mode .pill-feed { background: #233044; color: #93c5fd; }
+    body.dark-mode .pill-reels { background: #1d313d; color: #7dd3fc; }
+    body.dark-mode .pill-holiday { background: #36291a; color: #fbbf24; border-color: #523b20; }
+    body.dark-mode a.doc-link { background: #233044; color: #93c5fd; }
+    body.dark-mode a.doc-link:hover { background: #2f6fec; color: #fff; }
+    body.dark-mode .modal { background: #25282c; color: var(--text); border: 1px solid #34383e; }
+    body.dark-mode .toast { background: #f3f4f6; color: #17191c; }
 
     .theme-btn {
       font-size: 13px;
@@ -1635,7 +1681,6 @@
   function escapeHtml(str) {
     return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   }
-
 
   function applyTheme(isDark) {
     document.body.classList.toggle('dark-mode', isDark);
