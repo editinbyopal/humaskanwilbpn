@@ -752,6 +752,32 @@
       flex-shrink: 0;
     }
     .theme-btn:hover { background: rgba(255, 255, 255, 0.28); transform: scale(1.06); }
+
+    /* SHOW / HIDE PASSWORD */
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .password-wrap input {
+      width: 100%;
+      padding-right: 40px;
+    }
+    .toggle-pw-btn {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--text-muted);
+      padding: 4px;
+      display: grid;
+      place-items: center;
+    }
+    .toggle-pw-btn:hover {
+      color: var(--text);
+    }
   </style>
 </head>
 <body>
@@ -1070,7 +1096,10 @@
     <form onsubmit="submitAdminLogin(event)">
       <div class="form-group">
         <label>Password Admin</label>
-        <input type="password" id="adminPinInput" placeholder="Masukkan password..." required autocomplete="current-password" />
+        <div class="password-wrap">
+          <input type="password" id="adminPinInput" placeholder="Masukkan password..." required autocomplete="current-password" />
+          <button type="button" class="toggle-pw-btn" id="togglePwBtn" onclick="togglePasswordVisibility()" aria-label="Tampilkan atau sembunyikan password" title="Lihat/Sembunyikan Password">👁️</button>
+        </div>
       </div>
       <p id="adminLoginError" style="color:var(--danger);font-size:12px;margin-top:8px;display:none;"></p>
       <div class="modal-actions">
@@ -1595,6 +1624,14 @@
     }
   }
 
+  function togglePasswordVisibility() {
+    const input = document.getElementById('adminPinInput');
+    const btn = document.getElementById('togglePwBtn');
+    const isHidden = input.type === 'password';
+    input.type = isHidden ? 'text' : 'password';
+    btn.textContent = isHidden ? '🙈' : '👁️';
+  }
+
   function toggleAdminModal() {
     if (isAdmin) {
       if (confirm('Logout dari mode Admin?')) {
@@ -1608,6 +1645,8 @@
       return;
     }
     document.getElementById('adminPinInput').value = '';
+    document.getElementById('adminPinInput').type = 'password';
+    document.getElementById('togglePwBtn').textContent = '👁️';
     document.getElementById('adminLoginError').style.display = 'none';
     document.getElementById('adminModal').classList.add('open');
     setTimeout(() => document.getElementById('adminPinInput').focus(), 100);
