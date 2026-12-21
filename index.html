@@ -840,7 +840,7 @@
         <div class="card">
           <div class="toolbar">
             <div class="toolbar-group">
-              <input type="text" id="searchContent" placeholder="Cari ID, judul, pilar..." oninput="renderContentTable()" style="min-width:200px;" />
+              <input type="text" id="searchContent" placeholder="Cari judul, pilar..." oninput="renderContentTable()" style="min-width:200px;" />
               <select id="filterMonth" onchange="renderContentTable()">
                 <option value="">Semua Bulan</option>
                 <option value="2026-12">Desember 2026</option>
@@ -866,7 +866,6 @@
             <table>
               <thead>
                 <tr>
-                  <th>ID</th>
                   <th>Tanggal</th>
                   <th>Format</th>
                   <th>Pilar</th>
@@ -878,7 +877,7 @@
                 </tr>
               </thead>
               <tbody id="contentTableBody">
-                <tr><td colspan="9" style="text-align:center;color:#64748b;">Memuat data dari Google Sheets...</td></tr>
+                <tr><td colspan="8" style="text-align:center;color:#64748b;">Memuat data dari Google Sheets...</td></tr>
               </tbody>
             </table>
           </div>
@@ -1377,7 +1376,7 @@
         const isReels = String(c.format).toLowerCase().includes('reel') || String(c.format).toLowerCase().includes('short');
         const doneClass = isItemDone(c) ? ' badge-done' : '';
         b.className = `badge-item ${isReels ? 'badge-reels' : 'badge-feed'}${doneClass}`;
-        b.textContent = `${c.id} • ${c.title}`;
+        b.textContent = `${c.title}`;
         b.title = isAdmin ? `${c.title} (${c.workStatus} / ${c.pubStatus}) — klik untuk edit` : `${c.title} (${c.workStatus} / ${c.pubStatus})`;
         b.onclick = () => { if (isAdmin) openContentModal(c); };
         cell.appendChild(b);
@@ -1405,9 +1404,16 @@
       return true;
     });
 
+    filtered.sort((a, b) => {
+      const dateA = a.date || '9999-12-31';
+      const dateB = b.date || '9999-12-31';
+      if (dateA !== dateB) return dateA.localeCompare(dateB);
+      return String(a.id).localeCompare(String(b.id));
+    });
+
     const tbody = document.getElementById('contentTableBody');
     if (!filtered.length) {
-      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#64748b;">Tidak ada agenda yang sesuai filter.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#64748b;">Tidak ada agenda yang sesuai filter.</td></tr>';
       return;
     }
 
@@ -1420,7 +1426,6 @@
       const pubCls = c.pubStatus.toLowerCase() === 'published' ? 'is-done' : (c.pubStatus.toLowerCase() === 'siap tayang' ? 'is-progress' : '');
 
       return `<tr class="${rowCls}">
-        <td><strong>${escapeHtml(c.id)}</strong></td>
         <td style="white-space:nowrap;">${formatDisplayDate(c.date)}</td>
         <td><span class="pill ${isReels ? 'pill-reels' : 'pill-feed'}">${escapeHtml(c.format)}</span></td>
         <td>${escapeHtml(c.pillar)}</td>
@@ -1445,7 +1450,8 @@
   }
 
   function renderHolidayTable(holidaysArg) {
-    const holidays = holidaysArg || rawHolidays.map(parseHolidayItem);
+    const holidays = (holidaysArg || rawHolidays.map(parseHolidayItem)).slice();
+    holidays.sort((a, b) => (a.date || '9999-12-31').localeCompare(b.date || '9999-12-31'));
     const tbody = document.getElementById('holidayTableBody');
 
     if (!holidays.length) {
