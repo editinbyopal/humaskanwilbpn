@@ -138,6 +138,8 @@
     }
     .status-badge.is-done { background: var(--success-bg); color: var(--success); border-color: #a7f3d0; }
     .status-badge.is-progress { background: var(--primary-light); color: var(--primary); border-color: var(--primary-border); }
+    .status-badge.is-postponed { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
+    .status-badge.is-cancelled { background: #e2e8f0; color: #475569; border-color: #cbd5e1; }
 
     .sync-status {
       font-size: 12px;
@@ -443,6 +445,11 @@
     tbody tr.row-progress:hover td { background: #bae6fd; }
     tbody tr.row-review td { background: #ffedd5; }
     tbody tr.row-review:hover td { background: #fed7aa; }
+    tbody tr.row-postponed td { background: #fee2e2; }
+    tbody tr.row-postponed:hover td { background: #fecaca; }
+    tbody tr.row-cancelled td { background: #f1f5f9; opacity: 0.62; }
+    tbody tr.row-cancelled:hover td { background: #e2e8f0; }
+    tbody tr.row-cancelled .cell-title { text-decoration: line-through; }
 
     .status-select {
       padding: 5px 8px;
@@ -456,6 +463,8 @@
     }
     .status-select.is-done { background: var(--success-bg); color: var(--success); border-color: #a7f3d0; }
     .status-select.is-progress { background: var(--primary-light); color: var(--primary); border-color: var(--primary-border); }
+    .status-select.is-postponed { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
+    .status-select.is-cancelled { background: #e2e8f0; color: #475569; border-color: #cbd5e1; }
 
     .pill { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
     .pill-feed { background: var(--primary-light); color: var(--primary); }
@@ -719,6 +728,10 @@
     body.dark-mode tbody tr.row-progress:hover td { background: #27374c; }
     body.dark-mode tbody tr.row-review td { background: #36271d; }
     body.dark-mode tbody tr.row-review:hover td { background: #423023; }
+    body.dark-mode tbody tr.row-postponed td { background: #3b1f24; }
+    body.dark-mode tbody tr.row-postponed:hover td { background: #4a262c; }
+    body.dark-mode tbody tr.row-cancelled td { background: #1e2124; opacity: 0.56; }
+    body.dark-mode tbody tr.row-cancelled:hover td { background: #26292e; }
     body.dark-mode .status-select {
       background: #1b1d20;
       color: var(--text);
@@ -728,6 +741,10 @@
     body.dark-mode .status-badge.is-done { background: #1b3228; color: #6ee7b7; border-color: #264d3b; }
     body.dark-mode .status-select.is-progress,
     body.dark-mode .status-badge.is-progress { background: #233044; color: #93c5fd; border-color: #324766; }
+    body.dark-mode .status-select.is-postponed,
+    body.dark-mode .status-badge.is-postponed { background: #3b1f22; color: #fca5a5; border-color: #5c2a2e; }
+    body.dark-mode .status-select.is-cancelled,
+    body.dark-mode .status-badge.is-cancelled { background: #2c3035; color: #9ca3af; border-color: #3a3f45; }
     body.dark-mode .status-badge { background: #2c3035; color: var(--text-secondary); border-color: #3a3f45; }
     body.dark-mode .pill-feed { background: #233044; color: #93c5fd; }
     body.dark-mode .pill-reels { background: #1d313d; color: #7dd3fc; }
@@ -1254,6 +1271,7 @@
           <option value="Siap Tayang">Siap Tayang</option>
           <option value="Published">Published</option>
           <option value="Ditunda">Ditunda</option>
+          <option value="Dibatalkan">Dibatalkan</option>
         </select>
       </div>
       <div class="form-group full">
@@ -1329,6 +1347,7 @@
           <option value="Siap Tayang">Siap Tayang</option>
           <option value="Published">Published</option>
           <option value="Ditunda">Ditunda</option>
+          <option value="Dibatalkan">Dibatalkan</option>
         </select>
       </div>
       <div class="form-group full">
@@ -1419,7 +1438,7 @@
   };
 
   const WORK_OPTIONS = ['Belum Mulai', 'Dalam Proses', 'Siap Review', 'Selesai'];
-  const PUB_OPTIONS = ['Terjadwal', 'Siap Tayang', 'Published', 'Ditunda'];
+  const PUB_OPTIONS = ['Terjadwal', 'Siap Tayang', 'Published', 'Ditunda', 'Dibatalkan'];
 
   let rawContent = [];
   let rawHolidays = [];
@@ -1588,7 +1607,12 @@
     }
   }
 
+  function isItemCancelled(c) {
+    return String(c.pubStatus).toLowerCase() === 'dibatalkan';
+  }
+
   function isItemDone(c) {
+    if (isItemCancelled(c)) return false;
     return String(c.pubStatus).toLowerCase() === 'published' || String(c.workStatus).toLowerCase() === 'selesai';
   }
 
@@ -1655,7 +1679,7 @@
       num.textContent = d;
       cell.appendChild(num);
 
-      holidays.filter(h => h.date === dateStr).forEach(h => {
+      holidays.filter(h => h.date === dateStr && !isItemCancelled(h)).forEach(h => {
         const b = document.createElement('div');
         const doneClass = isItemDone(h) ? ' badge-done' : '';
         b.className = `badge-item badge-holiday${doneClass}`;
@@ -1665,7 +1689,7 @@
         cell.appendChild(b);
       });
 
-      contents.filter(c => c.date === dateStr).forEach(c => {
+      contents.filter(c => c.date === dateStr && !isItemCancelled(c)).forEach(c => {
         const b = document.createElement('div');
         const isReels = String(c.format).toLowerCase().includes('reel') || String(c.format).toLowerCase().includes('short');
         const doneClass = isItemDone(c) ? ' badge-done' : '';
@@ -1715,9 +1739,11 @@
       const isReels = String(c.format).toLowerCase().includes('reel') || String(c.format).toLowerCase().includes('short');
       const done = isItemDone(c);
       const workLower = String(c.workStatus).toLowerCase();
-      const rowCls = done ? 'row-done' : (workLower === 'dalam proses' ? 'row-progress' : (workLower === 'siap review' ? 'row-review' : ''));
+      const pubLower = String(c.pubStatus).toLowerCase();
+      const cancelled = isItemCancelled(c);
+      const rowCls = cancelled ? 'row-cancelled' : (done ? 'row-done' : (pubLower === 'ditunda' ? 'row-postponed' : (workLower === 'dalam proses' ? 'row-progress' : (workLower === 'siap review' ? 'row-review' : ''))));
       const workCls = workLower === 'selesai' ? 'is-done' : (workLower !== 'belum mulai' ? 'is-progress' : '');
-      const pubCls = c.pubStatus.toLowerCase() === 'published' ? 'is-done' : (c.pubStatus.toLowerCase() === 'siap tayang' ? 'is-progress' : '');
+      const pubCls = cancelled ? 'is-cancelled' : (pubLower === 'published' ? 'is-done' : (pubLower === 'ditunda' ? 'is-postponed' : (pubLower === 'siap tayang' ? 'is-progress' : '')));
 
       return `<tr class="${rowCls}">
         <td style="white-space:nowrap;">${formatDisplayDate(c.date)}</td>
@@ -1756,9 +1782,11 @@
     tbody.innerHTML = holidays.map(h => {
       const done = isItemDone(h);
       const workLower = String(h.workStatus).toLowerCase();
-      const rowCls = done ? 'row-done' : (workLower === 'dalam proses' ? 'row-progress' : (workLower === 'siap review' ? 'row-review' : ''));
+      const pubLower = String(h.pubStatus).toLowerCase();
+      const cancelled = isItemCancelled(h);
+      const rowCls = cancelled ? 'row-cancelled' : (done ? 'row-done' : (pubLower === 'ditunda' ? 'row-postponed' : (workLower === 'dalam proses' ? 'row-progress' : (workLower === 'siap review' ? 'row-review' : ''))));
       const workCls = workLower === 'selesai' ? 'is-done' : (workLower !== 'belum mulai' ? 'is-progress' : '');
-      const pubCls = h.pubStatus.toLowerCase() === 'published' ? 'is-done' : (h.pubStatus.toLowerCase() === 'siap tayang' ? 'is-progress' : '');
+      const pubCls = cancelled ? 'is-cancelled' : (pubLower === 'published' ? 'is-done' : (pubLower === 'ditunda' ? 'is-postponed' : (pubLower === 'siap tayang' ? 'is-progress' : '')));
 
       return `<tr class="${rowCls}">
         <td style="white-space:nowrap;"><strong>${formatDisplayDate(h.date)}</strong></td>
