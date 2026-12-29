@@ -1128,6 +1128,11 @@
                 <option value="">Semua Format</option>
                 <option value="Feed">Feed</option>
                 <option value="Reels">Reels/Shorts</option>
+                <option value="Story">Story</option>
+                <option value="Carousel">Carousel</option>
+                <option value="Artikel">Artikel/Press Release</option>
+                <option value="Infografis">Infografis</option>
+                <option value="Video">Video</option>
               </select>
             </div>
             <div class="toolbar-group">
@@ -1238,17 +1243,40 @@
       </div>
       <div class="form-group">
         <label>Platform</label>
-        <input type="text" id="cPlatform" placeholder="Instagram & TikTok" />
+        <select id="cPlatform">
+          <option value="Instagram">Instagram</option>
+          <option value="Instagram / TikTok">Instagram / TikTok</option>
+          <option value="TikTok">TikTok</option>
+          <option value="YouTube">YouTube</option>
+          <option value="X (Twitter)">X (Twitter)</option>
+          <option value="Facebook">Facebook</option>
+          <option value="Website">Website</option>
+        </select>
       </div>
       <div class="form-group">
         <label>Pilar Konten</label>
-        <input type="text" id="cPillar" placeholder="Edukasi / Kebijakan" />
+        <select id="cPillar">
+          <option value="Program Kerja">Program Kerja</option>
+          <option value="Edukasi / Kebijakan">Edukasi / Kebijakan</option>
+          <option value="Berita / Siaran Pers">Berita / Siaran Pers</option>
+          <option value="Sorotan Kegiatan">Sorotan Kegiatan</option>
+          <option value="Layanan Digital">Layanan Digital</option>
+          <option value="Pencegahan Mafia Tanah">Pencegahan Mafia Tanah</option>
+          <option value="Hiburan / Humor">Hiburan / Humor</option>
+          <option value="Storytelling / BTS">Storytelling / BTS</option>
+          <option value="Musiman / Momen">Musiman / Momen</option>
+        </select>
       </div>
       <div class="form-group">
         <label>Format</label>
         <select id="cFormat">
           <option value="Feed">Feed</option>
           <option value="Reels/Shorts">Reels/Shorts</option>
+          <option value="Story">Story</option>
+          <option value="Carousel">Carousel</option>
+          <option value="Artikel/Press Release">Artikel/Press Release</option>
+          <option value="Infografis">Infografis</option>
+          <option value="Video">Video</option>
         </select>
       </div>
       <div class="form-group">
@@ -1439,6 +1467,39 @@
 
   const WORK_OPTIONS = ['Belum Mulai', 'Dalam Proses', 'Siap Review', 'Selesai'];
   const PUB_OPTIONS = ['Terjadwal', 'Siap Tayang', 'Published', 'Ditunda', 'Dibatalkan'];
+  const PLATFORM_OPTIONS = ['Instagram', 'Instagram / TikTok', 'TikTok', 'YouTube', 'X (Twitter)', 'Facebook', 'Website'];
+  const PILLAR_OPTIONS = [
+    'Program Kerja', 'Edukasi / Kebijakan', 'Berita / Siaran Pers', 'Sorotan Kegiatan',
+    'Layanan Digital', 'Pencegahan Mafia Tanah', 'Hiburan / Humor', 'Storytelling / BTS', 'Musiman / Momen'
+  ];
+  const FORMAT_OPTIONS = ['Feed', 'Reels/Shorts', 'Story', 'Carousel', 'Artikel/Press Release', 'Infografis', 'Video'];
+
+  function normalizePlatform(val) {
+    const s = String(val || '').trim();
+    if (!s) return 'Instagram / TikTok';
+    const low = s.toLowerCase();
+    if (low === 'instagram & tiktok' || low === 'instagram / tiktok') return 'Instagram / TikTok';
+    if (low === 'tiktok') return 'TikTok';
+    const match = PLATFORM_OPTIONS.find(o => o.toLowerCase() === low);
+    return match || 'Instagram / TikTok';
+  }
+
+  function normalizePillar(val) {
+    const s = String(val || '').trim();
+    if (!s) return 'Edukasi / Kebijakan';
+    const low = s.toLowerCase();
+    if (low === 'humor/hiburan' || low === 'hiburan/humor') return 'Hiburan / Humor';
+    const match = PILLAR_OPTIONS.find(o => o.toLowerCase() === low);
+    return match || 'Edukasi / Kebijakan';
+  }
+
+  function normalizeFormat(val) {
+    const s = String(val || '').trim();
+    if (!s) return 'Feed';
+    const compact = s.toLowerCase().replace(/\s*\/\s*/g, '/');
+    const match = FORMAT_OPTIONS.find(o => o.toLowerCase().replace(/\s*\/\s*/g, '/') === compact);
+    return match || 'Feed';
+  }
 
   let rawContent = [];
   let rawHolidays = [];
@@ -1847,9 +1908,9 @@
     document.getElementById('cRowIndex').value = item ? item._rowIndex : '';
     document.getElementById('cId').value = item ? item.id : `CP-${String(rawContent.length + 1).padStart(3, '0')}`;
     document.getElementById('cDate').value = item ? item.date : '';
-    document.getElementById('cPlatform').value = item ? item.platform : 'Instagram & TikTok';
-    document.getElementById('cPillar').value = item ? item.pillar : '';
-    document.getElementById('cFormat').value = item ? item.format : 'Feed';
+    document.getElementById('cPlatform').value = item ? normalizePlatform(item.platform) : 'Instagram / TikTok';
+    document.getElementById('cPillar').value = item ? normalizePillar(item.pillar) : 'Edukasi / Kebijakan';
+    document.getElementById('cFormat').value = item ? normalizeFormat(item.format) : 'Feed';
     document.getElementById('cPic').value = item ? item.pic : '';
     document.getElementById('cWorkStatus').value = item && WORK_OPTIONS.includes(item.workStatus) ? item.workStatus : 'Belum Mulai';
     document.getElementById('cPubStatus').value = item && PUB_OPTIONS.includes(item.pubStatus) ? item.pubStatus : 'Terjadwal';
