@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -154,7 +155,22 @@
       border-radius: 20px;
       white-space: nowrap;
       flex-shrink: 0;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
+    .sync-status:hover {
+      background: rgba(255, 255, 255, 0.26);
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: translateY(-1px);
+    }
+    .sync-status:active { transform: translateY(0); }
+    .sync-refresh-icon {
+      font-size: 13px;
+      opacity: 0.85;
+      line-height: 1;
+      transition: transform 0.35s ease;
+    }
+    .sync-status:hover .sync-refresh-icon { transform: rotate(90deg); opacity: 1; }
     .dot {
       width: 8px;
       height: 8px;
@@ -384,7 +400,7 @@
       border-bottom: 1px solid var(--border);
     }
     .cal-cell {
-      min-height: 108px;
+      min-height: 78px;
       background: #fff;
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
@@ -591,7 +607,7 @@
       .toolbar { gap: 8px; margin-bottom: 10px; }
       .cal-header-month { font-size: 22px; min-width: 170px; }
       .cal-legend { font-size: 10px; gap: 8px; }
-      .cal-cell { min-height: 68px; padding: 3px; }
+      .cal-cell { min-height: 54px; padding: 3px; }
       .cal-date-num { font-size: 10.5px; }
       .badge-item { font-size: 8.5px; padding: 2px 3px; }
 
@@ -1051,6 +1067,410 @@
         max-height: calc(100vh - 150px);
       }
     }
+
+    /* DAFTAR AGENDA BULAN INI (DI BAWAH KALENDER) */
+    .agenda-card { margin-top: 14px; }
+    .agenda-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .agenda-header h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .agenda-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .agenda-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .agenda-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .agenda-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      background: var(--bg);
+      transition: background 0.14s ease, transform 0.12s ease;
+    }
+    .agenda-item.clickable { cursor: pointer; }
+    .agenda-item.clickable:hover { transform: translateY(-1px); background: var(--primary-light); }
+    .agenda-item.is-reels { border-left-color: var(--accent); }
+    .agenda-item.is-holiday { border-left-color: var(--holiday); }
+    .agenda-item.is-postponed { border-left-color: var(--danger); background: var(--danger-bg); }
+    .agenda-item.is-done { opacity: 0.62; }
+    .agenda-item.is-done .agenda-title { text-decoration: line-through; }
+
+    .agenda-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+    .agenda-date-box {
+      min-width: 58px;
+      text-align: center;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .agenda-date-day { font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.1; }
+    .agenda-date-meta { font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-top: 1px; }
+    .agenda-info { min-width: 0; flex: 1; }
+    .agenda-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .agenda-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .agenda-tag-upcoming {
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--primary);
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .agenda-tag-today {
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--success);
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .agenda-empty {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 22px 12px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+
+    body.dark-mode .agenda-count { background: #233044; color: #93c5fd; border-color: #324766; }
+    body.dark-mode .agenda-item { background: #1e2124; border-color: #2f3338; }
+    body.dark-mode .agenda-item.clickable:hover { background: #262b32; }
+    body.dark-mode .agenda-item.is-postponed { background: #3b1f24; border-color: #5c2a2e; border-left-color: #f87171; }
+    body.dark-mode .agenda-date-box { background: #25282c; border-color: #32363c; }
+    body.dark-mode .agenda-tag-upcoming { background: #2f6fec; }
+
+    @media (max-width: 768px) {
+      .agenda-item { flex-direction: column; align-items: flex-start; gap: 8px; padding: 9px 10px; }
+      .agenda-main { width: 100%; gap: 10px; }
+      .agenda-date-box { min-width: 50px; padding: 4px 6px; }
+      .agenda-date-day { font-size: 13.5px; }
+      .agenda-title { font-size: 12.5px; }
+      .agenda-status-wrap { align-self: flex-end; }
+    }
+
+    /* === SPLIT VIEW 1 LAYAR LAPTOP & KALENDER DOT MINIMALIS === */
+    .workspace-layout-full {
+      width: 100%;
+    }
+
+    .kalender-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(320px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .cal-card {
+      margin-bottom: 0;
+      padding: 18px 20px;
+    }
+
+    .cal-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .cal-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cal-card .cal-header-month {
+      font-size: 24px;
+      min-width: 190px;
+      text-align: center;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .cal-card .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cal-grid-dots {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      border: none;
+      border-radius: 0;
+      overflow: visible;
+    }
+
+    .cal-grid-dots .cal-day-name {
+      background: transparent;
+      border: none;
+      padding: 4px 2px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .cal-grid-dots .cal-cell {
+      min-height: 62px;
+      padding: 8px 6px 7px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .cal-grid-dots .cal-cell:hover {
+      border-color: var(--primary-border);
+      background: var(--primary-light);
+      transform: translateY(-1px);
+    }
+    .cal-grid-dots .cal-cell.outside {
+      opacity: 0.36;
+      background: var(--bg);
+    }
+    .cal-grid-dots .cal-cell.has-items {
+      background: var(--bg);
+    }
+    .cal-grid-dots .cal-cell.today {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .cal-grid-dots .cal-cell.is-selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.25);
+    }
+    .cal-grid-dots .cal-date-num {
+      font-size: 13px;
+      font-weight: 700;
+      margin: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+    }
+    .cal-grid-dots .cal-cell.today .cal-date-num {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .cal-grid-dots .cal-cell.sunday .cal-date-num {
+      color: var(--danger);
+    }
+    .cal-grid-dots .cal-cell.today.sunday .cal-date-num {
+      color: #ffffff;
+    }
+
+    .cal-dots-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      min-height: 8px;
+    }
+    .cal-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .cal-dot.feed { background: #1d4ed8; }
+    .cal-dot.reels { background: #0284c7; }
+    .cal-dot.holiday { background: #d97706; }
+    .cal-dot.postponed { background: #dc2626; }
+    .cal-dot.done { background: #059669; opacity: 0.72; }
+    .cal-dot-more {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .kalender-side {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .stats-row-inline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat-card-compact {
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+    .stat-card-compact h3 { font-size: 10.5px; white-space: nowrap; }
+    .stat-card-compact p { font-size: 20px; margin-top: 2px; }
+    .stat-card-compact .stat-icon { width: 28px; height: 28px; font-size: 13px; }
+
+    .agenda-card-split {
+      margin-top: 0;
+      margin-bottom: 0;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 188px);
+      min-height: 360px;
+    }
+    .agenda-header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .agenda-reset-btn {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .agenda-reset-btn:hover { background: var(--primary-light); color: var(--primary); border-color: var(--primary-border); }
+
+    .agenda-list-scroll {
+      overflow-y: auto;
+      padding-right: 4px;
+      flex: 1;
+    }
+    .agenda-list-scroll::-webkit-scrollbar { width: 6px; }
+    .agenda-list-scroll::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.3);
+      border-radius: 999px;
+    }
+
+    body.dark-mode .cal-grid-dots .cal-cell {
+      background: #222529;
+      border-color: #2f3338;
+    }
+    body.dark-mode .cal-grid-dots .cal-cell.has-items { background: #292d32; }
+    body.dark-mode .cal-grid-dots .cal-cell:hover {
+      background: #252f3f;
+      border-color: #3b5175;
+    }
+    body.dark-mode .cal-grid-dots .cal-cell.outside { background: #1a1c1f; }
+    body.dark-mode .cal-grid-dots .cal-cell.today {
+      background: #222d40;
+      border-color: #2f6fec;
+      box-shadow: 0 0 0 1px #2f6fec;
+    }
+    body.dark-mode .cal-grid-dots .cal-cell.is-selected {
+      background: #222f45;
+      border-color: #2f6fec;
+      box-shadow: 0 0 0 2px rgba(47, 111, 236, 0.35);
+    }
+    body.dark-mode .cal-grid-dots .cal-cell.today .cal-date-num { background: #2f6fec; }
+    body.dark-mode .cal-dot.feed { background: #60a5fa; }
+    body.dark-mode .cal-dot.reels { background: #38bdf8; }
+    body.dark-mode .cal-dot.holiday { background: #fbbf24; }
+    body.dark-mode .cal-dot.postponed { background: #f87171; }
+    body.dark-mode .cal-dot.done { background: #34d399; }
+
+    @media (max-width: 1024px) {
+      .kalender-split {
+        grid-template-columns: 1fr;
+      }
+      .kalender-side {
+        display: contents;
+      }
+      .stats-row-inline {
+        order: -1;
+      }
+      .cal-card {
+        order: 0;
+      }
+      .agenda-card-split {
+        order: 1;
+        max-height: none;
+        min-height: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .cal-card { padding: 12px; }
+      .cal-card .cal-header-month { font-size: 19px; min-width: 145px; }
+      .cal-card .cal-legend { gap: 8px; font-size: 10px; margin-bottom: 10px; padding-bottom: 8px; }
+      .cal-grid-dots { gap: 4px; }
+      .cal-grid-dots .cal-cell { min-height: 48px; padding: 5px 2px; border-radius: 9px; gap: 4px; }
+      .cal-grid-dots .cal-date-num { font-size: 11.5px; width: 22px; height: 22px; }
+      .cal-dot { width: 5.5px; height: 5.5px; }
+      .stat-card-compact { padding: 8px 7px; gap: 4px; }
+      .stat-card-compact h3 { font-size: 9px; }
+      .stat-card-compact p { font-size: 15px; }
+      .stat-card-compact .stat-icon { width: 24px; height: 24px; font-size: 11px; }
+    }
   </style>
 </head>
 <body>
@@ -1073,38 +1493,83 @@
     <div class="header-actions">
       <button class="theme-btn" id="themeBtn" onclick="toggleDarkMode()" title="Ganti Mode Gelap/Terang" aria-label="Ganti Mode Gelap/Terang">🌙</button>
       <button class="admin-btn" id="adminBtn" onclick="toggleAdminModal()">🔒 Admin</button>
-      <div class="sync-status" id="syncStatus">
+      <button type="button" class="sync-status" id="syncStatus" onclick="loadAllData()" title="Klik untuk muat ulang / sinkronisasi Google Sheets" aria-label="Sinkronisasi ulang Google Sheets">
         <span class="dot loading" id="syncDot"></span>
         <span id="syncText" class="sync-text-desktop">Menghubungkan...</span>
-      </div>
+        <span class="sync-refresh-icon" aria-hidden="true">↻</span>
+      </button>
     </div>
   </div>
 </header>
 
 <main>
-  <div class="workspace-layout">
-    <!-- KOLOM KIRI: KONTEN UTAMA (TAB) -->
+  <div class="workspace-layout-full">
     <div class="workspace-content">
-      <!-- TAB 1: KALENDER HUMAS -->
+      <!-- TAB 1: KALENDER HUMAS (SPLIT VIEW 1 LAYAR LAPTOP) -->
       <section id="tab-kalender" class="tab-panel active">
-        <div class="card">
-          <div class="toolbar">
-            <div class="toolbar-group">
-              <button class="btn" onclick="changeMonth(-1)">← Prev</button>
-              <div class="cal-header-month" id="calMonthLabel">Desember 2026</div>
-              <button class="btn" onclick="changeMonth(1)">Next →</button>
+        <div class="kalender-split">
+          <!-- KOLOM KIRI: KALENDER DOT MINIMALIS -->
+          <div class="card cal-card">
+            <div class="cal-top-bar">
+              <div class="cal-nav-group">
+                <button class="btn btn-sm" onclick="changeMonth(-1)" aria-label="Bulan sebelumnya">←</button>
+                <div class="cal-header-month" id="calMonthLabel">Desember 2026</div>
+                <button class="btn btn-sm" onclick="changeMonth(1)" aria-label="Bulan berikutnya">→</button>
+              </div>
+              <button class="btn btn-primary btn-sm admin-only" onclick="openContentModal()">+ Tambah</button>
             </div>
             <div class="cal-legend">
-              <span class="legend-item"><span class="swatch" style="background:#1d4ed8;"></span> Feed (Selasa)</span>
-              <span class="legend-item"><span class="swatch" style="background:#0284c7;"></span> Reels/Shorts (Sabtu)</span>
-              <span class="legend-item"><span class="swatch" style="background:#d97706;"></span> Ucapan Hari Besar</span>
+              <span class="legend-item"><span class="swatch" style="background:#1d4ed8;"></span> Feed</span>
+              <span class="legend-item"><span class="swatch" style="background:#0284c7;"></span> Reels/Shorts</span>
+              <span class="legend-item"><span class="swatch" style="background:#d97706;"></span> Hari Besar</span>
+              <span class="legend-item"><span class="swatch" style="background:#dc2626;"></span> Ditunda</span>
+              <span class="legend-item"><span class="swatch" style="background:#059669;"></span> Selesai</span>
             </div>
-            <div class="toolbar-group">
-              <button class="btn" onclick="loadAllData()">↻ Muat Ulang</button>
-              <button class="btn btn-primary admin-only" onclick="openContentModal()">+ Tambah Agenda</button>
+            <div class="cal-grid cal-grid-dots" id="calendarGrid"></div>
+          </div>
+
+          <!-- KOLOM KANAN: 3 STATS + AGENDA BULAN INI -->
+          <div class="kalender-side">
+            <div class="stats-row-inline" aria-label="Ringkasan Data">
+              <div class="stat-card stat-card-compact">
+                <div>
+                  <h3>Total Konten</h3>
+                  <p id="statTotal">0</p>
+                </div>
+                <div class="stat-icon">📋</div>
+              </div>
+              <div class="stat-card stat-card-compact">
+                <div>
+                  <h3>Selesai</h3>
+                  <p id="statDone">0</p>
+                </div>
+                <div class="stat-icon" style="background:#ecfdf5;color:#059669;">✓</div>
+              </div>
+              <div class="stat-card stat-card-compact">
+                <div>
+                  <h3>Hari Besar</h3>
+                  <p id="statHoliday">0</p>
+                </div>
+                <div class="stat-icon" style="background:#fffbeb;color:#d97706;">★</div>
+              </div>
+            </div>
+
+            <div class="card agenda-card agenda-card-split" id="monthlyAgendaCard">
+              <div class="agenda-header">
+                <div>
+                  <h2 id="agendaTitle">Agenda Bulan Ini</h2>
+                  <p class="agenda-sub" id="agendaSubtitle">Memuat jadwal...</p>
+                </div>
+                <div class="agenda-header-right">
+                  <button type="button" class="agenda-reset-btn" id="agendaResetBtn" onclick="clearSelectedDate()" style="display:none;">Semua</button>
+                  <span class="agenda-count" id="agendaCount">0 agenda</span>
+                </div>
+              </div>
+              <div class="agenda-list agenda-list-scroll" id="monthlyAgendaList">
+                <div class="agenda-empty">Memuat agenda...</div>
+              </div>
             </div>
           </div>
-          <div class="cal-grid" id="calendarGrid"></div>
         </div>
       </section>
 
@@ -1136,7 +1601,6 @@
               </select>
             </div>
             <div class="toolbar-group">
-              <button class="btn" onclick="loadAllData()">↻ Sync Sheets</button>
               <button class="btn btn-primary admin-only" onclick="openContentModal()">+ Tambah Konten</button>
             </div>
           </div>
@@ -1171,7 +1635,6 @@
               <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">Agenda peringatan nasional & hari besar resmi.</p>
             </div>
             <div class="toolbar-group">
-              <button class="btn" onclick="loadAllData()">↻ Sync Sheets</button>
               <button class="btn btn-primary admin-only" onclick="openHolidayModal()">+ Tambah Hari Besar</button>
             </div>
           </div>
@@ -1195,31 +1658,6 @@
         </div>
       </section>
     </div>
-
-    <!-- KOLOM KANAN: SIDEBAR 4 KOTAK RINGKASAN (TETAP DI SAMPING KANAN) -->
-    <aside class="stats-sidebar" aria-label="Ringkasan Data">
-      <div class="stat-card">
-        <div>
-          <h3>Total Konten</h3>
-          <p id="statTotal">0</p>
-        </div>
-        <div class="stat-icon">📋</div>
-      </div>
-      <div class="stat-card">
-        <div>
-          <h3>Selesai</h3>
-          <p id="statDone">0</p>
-        </div>
-        <div class="stat-icon" style="background:#ecfdf5;color:#059669;">✓</div>
-      </div>
-      <div class="stat-card">
-        <div>
-          <h3>Hari Besar</h3>
-          <p id="statHoliday">0</p>
-        </div>
-        <div class="stat-icon" style="background:#fffbeb;color:#d97706;">★</div>
-      </div>
-    </aside>
   </div>
 </main>
 
@@ -1507,6 +1945,7 @@
   let isAdmin = Boolean(adminPin);
   let currentYear = 2026;
   let currentMonth = 11;
+  let selectedDate = '';
 
   const MONTH_NAMES = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
   const DAY_NAMES = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
@@ -1688,6 +2127,7 @@
     document.getElementById('statHoliday').textContent = holidays.length;
 
     renderCalendar(contents, holidays);
+    renderMonthlyAgenda(contents, holidays);
     renderContentTable(contents);
     renderHolidayTable(holidays);
   }
@@ -1696,7 +2136,154 @@
     currentMonth += delta;
     if (currentMonth < 0) { currentMonth = 11; currentYear--; }
     if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+    selectedDate = '';
     renderAll();
+  }
+
+  function toggleSelectDate(dateStr) {
+    selectedDate = (selectedDate === dateStr) ? '' : dateStr;
+    renderAll();
+  }
+
+  function clearSelectedDate() {
+    selectedDate = '';
+    renderAll();
+  }
+
+
+  function renderMonthlyAgenda(contents, holidays) {
+    const titleEl = document.getElementById('agendaTitle');
+    const subEl = document.getElementById('agendaSubtitle');
+    const countEl = document.getElementById('agendaCount');
+    const listEl = document.getElementById('monthlyAgendaList');
+    if (!listEl) return;
+
+    const monthPrefix = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
+    const todayStr = normalizeDate(new Date());
+
+    if (titleEl) titleEl.textContent = `Agenda ${MONTH_NAMES[currentMonth]} ${currentYear}`;
+
+    const merged = [];
+    holidays.forEach(h => {
+      if (h.date && h.date.startsWith(monthPrefix) && !isItemCancelled(h)) {
+        merged.push({
+          kind: 'holiday',
+          date: h.date,
+          title: h.name,
+          label: 'Hari Besar',
+          pillCls: 'pill-holiday',
+          workStatus: h.workStatus,
+          pubStatus: h.pubStatus,
+          done: isItemDone(h),
+          raw: h
+        });
+      }
+    });
+    contents.forEach(c => {
+      if (c.date && c.date.startsWith(monthPrefix) && !isItemCancelled(c)) {
+        const isReels = String(c.format).toLowerCase().includes('reel') || String(c.format).toLowerCase().includes('short');
+        merged.push({
+          kind: 'content',
+          date: c.date,
+          title: c.title,
+          label: c.format || (isReels ? 'Reels/Shorts' : 'Feed'),
+          pillCls: isReels ? 'pill-reels' : 'pill-feed',
+          workStatus: c.workStatus,
+          pubStatus: c.pubStatus,
+          done: isItemDone(c),
+          raw: c
+        });
+      }
+    });
+
+    merged.sort((a, b) => a.date.localeCompare(b.date));
+
+    const resetBtn = document.getElementById('agendaResetBtn');
+    const displayList = selectedDate ? merged.filter(x => x.date === selectedDate) : merged;
+
+    if (resetBtn) resetBtn.style.display = selectedDate ? 'inline-flex' : 'none';
+    if (titleEl) {
+      titleEl.textContent = selectedDate
+        ? `Agenda ${formatDisplayDate(selectedDate)}`
+        : `Agenda ${MONTH_NAMES[currentMonth]} ${currentYear}`;
+    }
+    if (countEl) countEl.textContent = `${displayList.length} agenda`;
+    const upcomingCount = merged.filter(x => !x.done && x.date >= todayStr).length;
+    if (subEl) {
+      subEl.textContent = selectedDate
+        ? 'Menampilkan jadwal tanggal terpilih • klik "Semua" untuk lihat sebulan'
+        : (merged.length
+            ? `${upcomingCount} belum tayang / mendatang • Klik tanggal di kalender untuk filter`
+            : 'Tidak ada jadwal konten atau hari besar pada bulan ini');
+    }
+
+    if (!displayList.length) {
+      listEl.innerHTML = selectedDate
+        ? '<div class="agenda-empty">Tidak ada agenda di tanggal ini.<br><button type="button" class="btn btn-sm" style="margin-top:8px;" onclick="clearSelectedDate()">Lihat semua bulan ini</button></div>'
+        : '<div class="agenda-empty">Belum ada agenda aktif pada bulan ini.</div>';
+      return;
+    }
+
+    // Tandai item paling dekat yang belum selesai & >= hari ini
+    let nearestKey = null;
+    for (const item of merged) {
+      if (!item.done && item.date >= todayStr) {
+        nearestKey = item.date;
+        break;
+      }
+    }
+
+    listEl.innerHTML = '';
+    displayList.forEach(item => {
+      const [y, m, d] = item.date.split('-').map(Number);
+      const dtObj = new Date(y, m - 1, d);
+      const dayShort = DAY_NAMES[dtObj.getDay()] || '';
+      const monthShort = (MONTH_NAMES[m - 1] || '').slice(0, 3);
+      const pubLower = String(item.pubStatus || '').toLowerCase();
+      const isPostponed = !item.done && pubLower === 'ditunda';
+      const isToday = item.date === todayStr;
+      const isNearest = !item.done && nearestKey && item.date === nearestKey && !isToday;
+
+      const row = document.createElement('div');
+      row.className = 'agenda-item'
+        + (item.kind === 'holiday' ? ' is-holiday' : (item.pillCls === 'pill-reels' ? ' is-reels' : ''))
+        + (isPostponed ? ' is-postponed' : '')
+        + (item.done ? ' is-done' : '')
+        + (isAdmin ? ' clickable' : '');
+
+      if (isAdmin) {
+        row.title = 'Klik untuk edit agenda ini';
+        row.onclick = () => {
+          if (item.kind === 'holiday') openHolidayModal(item.raw);
+          else openContentModal(item.raw);
+        };
+      }
+
+      const statusCls = item.done ? 'is-done' : (isPostponed ? 'is-postponed' : (pubLower === 'siap tayang' ? 'is-progress' : ''));
+      const timeBadge = isToday
+        ? '<span class="agenda-tag-today">Hari Ini</span>'
+        : (isNearest ? '<span class="agenda-tag-upcoming">Terdekat</span>' : '');
+
+      row.innerHTML = `
+        <div class="agenda-main">
+          <div class="agenda-date-box">
+            <div class="agenda-date-day">${d}</div>
+            <div class="agenda-date-meta">${dayShort}, ${monthShort}</div>
+          </div>
+          <div class="agenda-info">
+            <div class="agenda-title">${escapeHtml(item.title)}</div>
+            <div class="agenda-tags">
+              <span class="pill ${item.pillCls}">${escapeHtml(item.label)}</span>
+              ${timeBadge}
+            </div>
+          </div>
+        </div>
+        <div class="agenda-status-wrap">
+          <span class="status-badge ${statusCls}">${escapeHtml(item.pubStatus)}</span>
+        </div>
+      `;
+      listEl.appendChild(row);
+    });
   }
 
   function renderCalendar(contents, holidays) {
@@ -1732,35 +2319,72 @@
       }
 
       const dateStr = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const dayHolidays = holidays.filter(h => h.date === dateStr && !isItemCancelled(h));
+      const dayContents = contents.filter(c => c.date === dateStr && !isItemCancelled(c));
+      const totalItems = dayHolidays.length + dayContents.length;
+
       const cell = document.createElement('div');
-      cell.className = 'cal-cell' + (outside ? ' outside' : '') + (i % 7 === 0 ? ' sunday' : '') + (dateStr === todayStr ? ' today' : '');
+      cell.className = 'cal-cell'
+        + (outside ? ' outside' : '')
+        + (i % 7 === 0 ? ' sunday' : '')
+        + (totalItems > 0 ? ' has-items' : '')
+        + (dateStr === todayStr ? ' today' : '')
+        + (selectedDate === dateStr ? ' is-selected' : '');
+
+      const tooltipTitles = [
+        ...dayHolidays.map(h => `★ ${h.name}`),
+        ...dayContents.map(c => `• ${c.title}`)
+      ];
+      cell.title = tooltipTitles.length
+        ? `${formatDisplayDate(dateStr)} — ${tooltipTitles.join(' | ')}`
+        : formatDisplayDate(dateStr);
+
+      cell.onclick = () => {
+        if (outside) {
+          currentYear = y;
+          currentMonth = m;
+          selectedDate = dateStr;
+          renderAll();
+        } else {
+          toggleSelectDate(dateStr);
+        }
+      };
 
       const num = document.createElement('div');
       num.className = 'cal-date-num';
       num.textContent = d;
       cell.appendChild(num);
 
-      holidays.filter(h => h.date === dateStr && !isItemCancelled(h)).forEach(h => {
-        const b = document.createElement('div');
-        const doneClass = isItemDone(h) ? ' badge-done' : '';
-        b.className = `badge-item badge-holiday${doneClass}`;
-        b.textContent = `★ ${h.name}`;
-        b.title = isAdmin ? `${h.name} (${h.workStatus} / ${h.pubStatus}) — klik untuk edit` : `${h.name} (${h.workStatus} / ${h.pubStatus})`;
-        b.onclick = () => { if (isAdmin) openHolidayModal(h); };
-        cell.appendChild(b);
-      });
+      const dotsWrap = document.createElement('div');
+      dotsWrap.className = 'cal-dots-wrap';
+      const dots = [];
 
-      contents.filter(c => c.date === dateStr && !isItemCancelled(c)).forEach(c => {
-        const b = document.createElement('div');
+      dayHolidays.forEach(h => {
+        const done = isItemDone(h);
+        const postponed = !done && String(h.pubStatus || '').toLowerCase() === 'ditunda';
+        dots.push(done ? 'done' : (postponed ? 'postponed' : 'holiday'));
+      });
+      dayContents.forEach(c => {
+        const done = isItemDone(c);
+        const postponed = !done && String(c.pubStatus || '').toLowerCase() === 'ditunda';
         const isReels = String(c.format).toLowerCase().includes('reel') || String(c.format).toLowerCase().includes('short');
-        const doneClass = isItemDone(c) ? ' badge-done' : '';
-        b.className = `badge-item ${isReels ? 'badge-reels' : 'badge-feed'}${doneClass}`;
-        b.textContent = `${c.title}`;
-        b.title = isAdmin ? `${c.title} (${c.workStatus} / ${c.pubStatus}) — klik untuk edit` : `${c.title} (${c.workStatus} / ${c.pubStatus})`;
-        b.onclick = () => { if (isAdmin) openContentModal(c); };
-        cell.appendChild(b);
+        dots.push(done ? 'done' : (postponed ? 'postponed' : (isReels ? 'reels' : 'feed')));
       });
 
+      const maxDots = 4;
+      dots.slice(0, maxDots).forEach(cls => {
+        const dot = document.createElement('span');
+        dot.className = `cal-dot ${cls}`;
+        dotsWrap.appendChild(dot);
+      });
+      if (dots.length > maxDots) {
+        const more = document.createElement('span');
+        more.className = 'cal-dot-more';
+        more.textContent = `+${dots.length - maxDots}`;
+        dotsWrap.appendChild(more);
+      }
+
+      cell.appendChild(dotsWrap);
       grid.appendChild(cell);
     }
   }
@@ -2358,3 +2982,4 @@
 </script>
 </body>
 </html>
+```
